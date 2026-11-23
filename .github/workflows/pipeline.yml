@@ -18,6 +18,9 @@ jobs:
   run:
     runs-on: ubuntu-latest
     timeout-minutes: 90
+    env:
+      API_URL: ${{ secrets.API_URL }}
+      INGEST_TOKEN: ${{ secrets.INGEST_TOKEN }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -33,8 +36,7 @@ jobs:
       - name: Timetables, canteen forecast, export
         working-directory: pipeline
         run: python -m openstudent run
+      # Skipped until the Worker secrets are set, so the run doesn't fail without them.
       - name: Upload to the Worker
-        env:
-          API_URL: ${{ secrets.API_URL }}
-          INGEST_TOKEN: ${{ secrets.INGEST_TOKEN }}
+        if: env.API_URL != '' && env.INGEST_TOKEN != ''
         run: python scripts/ingest.py
