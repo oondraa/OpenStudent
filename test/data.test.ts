@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { classGroups, classWeek, inGroups, schoolDay, type SchoolTimetable } from "../src/worker/data";
+import { classGroups, classWeek, inGroups, lunchOf, schoolDay, type RawLesson, type SchoolTimetable } from "../src/worker/data";
 import { describe as describeChanges } from "../src/worker/notify";
 
 const L = (s: number, e: number, subj: string, extra: Partial<{ room: string; group: string; teacher: string; change: string }> = {}) =>
@@ -73,5 +73,25 @@ describe("change notification text", () => {
         { date: "2026-11-12", start: 600, group: "", now: "M · 12 · Ab" },
       ]),
     ).toBe("Út 10. 11.: 8:00 ČJ · 105 · No, 8:55 odpadá\nČt 12. 11.: 10:00 M · 12 · Ab");
+  });
+});
+
+describe("lunchOf", () => {
+  const l = (s: string, e: string) => {
+    const m = (t: string) => Number(t.split(":")[0]) * 60 + Number(t.split(":")[1]);
+    return { s: m(s), e: m(e), subj: "X", room: "", group: "", teacher: "" } as RawLesson;
+  };
+  it("never ends before it starts when school is over before the canteen opens", () => {
+    // ZŠ/SŠ class done at 9:40 (bisgym 1.A, Monday): 11:15–12:00, not 11:15–10:25.
+    expect(lunchOf([l("8:00", "8:45"), l("8:55", "9:40")])).toEqual({ start: "11:15", end: "12:00" });
+  });
+  it("uses a long break only for its part after 11:15", () => {
+    // 10:45–11:30 is only 15 min after 11:15: lunch after the last lesson instead.
+    expect(lunchOf([l("8:00", "10:45"), l("11:30", "12:15")])).toEqual({ start: "12:15", end: "13:00" });
+    expect(lunchOf([l("8:00", "11:40"), l("12:40", "13:25")])).toEqual({ start: "11:40", end: "12:40" });
+  });
+  it("after the last lesson: 45 min", () => {
+    expect(lunchOf([l("8:00", "12:35")])).toEqual({ start: "12:35", end: "13:20" });
+    expect(lunchOf([l("8:00", "14:10")])).toBeNull();
   });
 });

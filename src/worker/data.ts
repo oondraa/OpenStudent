@@ -97,15 +97,21 @@ function toLesson(l: RawLesson, date: string): Lesson {
 }
 
 /** A break of ≥ 25 min between 11:00 and 14:30, else right after the last lesson if that's before 14:00. */
-function lunchOf(lessons: RawLesson[]): Day["lunch"] {
+export function lunchOf(lessons: RawLesson[]): Day["lunch"] {
+  const OPEN = 11 * 60 + 15;
+  const CLOSE = 14 * 60 + 30;
   const on = lessons.filter((l) => l.change !== "cancel").sort((a, b) => a.s - b.s);
   if (!on.length) return null;
   let end = on[0].e;
   for (const l of on.slice(1)) {
-    if (l.s - end >= 25 && end < 14 * 60 + 30 && l.s > 11 * 60) return { start: fmt(Math.max(end, 11 * 60 + 15)), end: fmt(l.s) };
+    // The canteen opens at 11:15: a break counts only for the part of it after that, and only if it's still ≥ 25 min.
+    const from = Math.max(end, OPEN);
+    if (l.s - from >= 25 && from < CLOSE) return { start: fmt(from), end: fmt(l.s) };
     end = Math.max(end, l.e);
   }
-  return end <= 14 * 60 ? { start: fmt(Math.max(end, 11 * 60 + 15)), end: fmt(Math.min(end + 45, 14 * 60 + 30)) } : null;
+  // After the last lesson: 45 min from when the canteen can serve (a class done at 9:40 eats 11:15–12:00, not 9:40–10:25).
+  const from = Math.max(end, OPEN);
+  return end <= 14 * 60 ? { start: fmt(from), end: fmt(Math.min(from + 45, CLOSE)) } : null;
 }
 
 /** The class's week as the app's Day[] (Monday `week`). Empty when the pipeline has no such week. */
