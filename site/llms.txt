@@ -13,6 +13,7 @@
 - Pro koho: žáci 2. stupně základních škol, střední školy a VOŠ v Hradci Králové. Vysoké školy zatím ne.
 - Školy s rozvrhem v aplikaci: 25 z 46 hradeckých škol v katalogu (ostatní nezveřejňují rozvrh bez přihlášení).
 - Cena: zdarma, bez reklam. Platformy: iPhone, Android, počítač (instalace z prohlížeče na plochu).
+- Android aplikace (APK): https://github.com/oondraa/OpenStudent/releases/latest/download/OpenStudent.apk
 - Přihlášení: tlačítko „Začít“, anonymní účet; na další zařízení se účet přenese passkeyem.
 - Obědy: jídelníček ze Strava.cz; do Jídelny Hradecká (Hradecká 1219) jsou přiřazené jen školy se smlouvou v registru smluv.
 - Veřejné API: https://openstudent.opensisakhk.workers.dev/api/schools, https://openstudent.opensisakhk.workers.dev/api/public/timetable/<škola>/<třída>, https://openstudent.opensisakhk.workers.dev/api/ends

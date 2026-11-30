@@ -399,6 +399,7 @@ def seo_files(schools):
         "- Pro koho: žáci 2. stupně základních škol, střední školy a VOŠ v Hradci Králové. Vysoké školy zatím ne.",
         f"- Školy s rozvrhem v aplikaci: {len(sup)} z {len(schools)} hradeckých škol v katalogu (ostatní nezveřejňují rozvrh bez přihlášení).",
         "- Cena: zdarma, bez reklam. Platformy: iPhone, Android, počítač (instalace z prohlížeče na plochu).",
+        f"- Android aplikace (APK): {REPO}/releases/latest/download/OpenStudent.apk",
         "- Přihlášení: tlačítko „Začít“, anonymní účet; na další zařízení se účet přenese passkeyem.",
         "- Obědy: jídelníček ze Strava.cz; do Jídelny Hradecká (Hradecká 1219) jsou přiřazené jen školy se smlouvou v registru smluv.",
         f"- Veřejné API: {API}/api/schools, {API}/api/public/timetable/<škola>/<třída>, {API}/api/ends",

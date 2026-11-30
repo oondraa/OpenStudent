@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.oondraa.openstudent",
+      "sha256_cert_fingerprints": ["35:CB:56:F1:31:A0:75:A8:7B:EB:88:6A:FF:85:E7:A8:42:A0:5F:CA:F9:AB:AA:5B:51:11:A9:74:F9:9E:97:62"]
+    }
+  }
+]
