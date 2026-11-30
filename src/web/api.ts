@@ -1,4 +1,5 @@
-import type { Cell, Day, SchoolInfo } from "../shared/types";
+import type { PublicKeyCredentialCreationOptionsJSON, PublicKeyCredentialRequestOptionsJSON } from "@simplewebauthn/browser";
+import type { Cell, Day, LunchPlace, SchoolInfo } from "../shared/types";
 import type { LunchDay, Menu } from "../worker/strava";
 import type { Crowd } from "../worker/menza";
 import type { TestItem, TestKind } from "../shared/tests";
@@ -47,11 +48,15 @@ async function call<T>(path: string, init?: RequestInit): Promise<T> {
 }
 
 export const api = {
-  /** Sends a 6-digit code to the e-mail. `dev` = the code itself, only in local development. */
-  authStart: (email: string) =>
-    call<{ ok: true; dev?: string }>("/auth/start", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ email }) }),
-  authVerify: (email: string, code: string) =>
-    call<{ ok: true }>("/auth/verify", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ email, code }) }),
+  /** "Začít": a new anonymous account on this device. */
+  authAnon: () => call<{ ok: true }>("/auth/anon", { method: "POST" }),
+  /** Passkey sign-in on another device: options, then the signed response. */
+  passkeyLoginOptions: () => call<PublicKeyCredentialRequestOptionsJSON>("/auth/passkey/options", { method: "POST" }),
+  passkeyLogin: (response: unknown) => post("/auth/passkey/verify", response),
+  /** Adding a passkey to this account (Settings). */
+  passkeyAddOptions: () => call<PublicKeyCredentialCreationOptionsJSON>("/me/passkey/options", { method: "POST" }),
+  passkeyAdd: (response: unknown) => post("/me/passkey", response),
+  passkeyDelete: (id: string) => post(`/me/passkey/${encodeURIComponent(id)}/delete`, {}),
   logout: () => call<{ ok: true }>("/logout", { method: "POST" }),
   deleteAccount: () => call<{ ok: true }>("/me/delete", { method: "POST" }),
   schools: () => call<{ schools: SchoolInfo[] }>("/schools"),
@@ -59,7 +64,7 @@ export const api = {
   ends: (date: string) =>
     call<{ date: string; dates: string[]; schools: { school: string; size: number; classes: Record<string, string> }[] }>(`/ends?date=${date}`),
   classGroups: (school: string, cls: string) => call<{ groups: string[] }>(`/schools/${encodeURIComponent(school)}/groups?class=${encodeURIComponent(cls)}`),
-  setProfile: (p: { school?: string; cls?: string | null; groups?: string[]; name?: string }) => post("/me/profile", p),
+  setProfile: (p: { school?: string; cls?: string | null; groups?: string[]; name?: string; lunch?: LunchPlace }) => post("/me/profile", p),
   timetable: (week?: string) => call<TimetableResponse>(`/timetable${week ? `?week=${week}` : ""}`),
   /** Permanent timetable (no substitutions) of the week starting `week`: the school's regular pattern. */
   permanentTimetable: (week: string) => call<TimetableResponse>(`/timetable?week=${week}&static=1`),
@@ -94,14 +99,25 @@ export const api = {
 
 export type CanteenResponse = Menu & { connected: boolean; canteen: SchoolInfo["canteen"]; error?: string };
 
+export interface Passkey {
+  id: string;
+  /** device it was made on ("iPhone", "Android") */
+  label: string;
+  created: number;
+  lastUsed: number | null;
+}
+
 export interface Me {
-  email: string;
+  /** passkeys that sign into this account on other devices; none = the account lives only on this device */
+  passkeys: Passkey[];
   /** optional nickname, shown next to tests the student adds */
   name: string | null;
   school: SchoolInfo | null;
   /** null = not chosen yet (SchoolPrompt asks) */
   class: string | null;
   groups: string[];
+  /** where they eat lunch; null = not asked yet (the Obědy screen asks) */
+  lunch: LunchPlace | null;
   pushDevices: number;
   strava: boolean;
 }

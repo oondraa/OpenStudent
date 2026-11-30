@@ -22,6 +22,7 @@
   "level": "SŠ",
   "students_est": 756,
   "canteen": "jidelna-hradecka",
+  "canteen_source": "smlouvy.gov.cz 34864377 (2025)",
   "walk": {
    "jidelna-hradecka": 5.5,
    "futurum": 13.9,
@@ -50,6 +51,7 @@
   "level": "SŠ",
   "students_est": 544,
   "canteen": "jidelna-hradecka",
+  "canteen_source": "hlidacstatu 1227893 (2016)",
   "walk": {
    "jidelna-hradecka": 12.3,
    "futurum": 15.2,
@@ -134,6 +136,7 @@
   "level": "SŠ",
   "students_est": 654,
   "canteen": "jidelna-hradecka",
+  "canteen_source": "hlidacstatu 1276661 (2016)",
   "walk": {
    "jidelna-hradecka": 12.9,
    "futurum": 15.4,
@@ -163,7 +166,7 @@
   "lon": 15.855038,
   "level": "SŠ",
   "students_est": 306,
-  "canteen": "jidelna-hradecka",
+  "canteen": null,
   "walk": {
    "jidelna-hradecka": 17.0,
    "futurum": 17.5,
@@ -250,7 +253,8 @@
   "lon": 15.832271,
   "level": "SŠ",
   "students_est": 1275,
-  "canteen": "own",
+  "canteen": "jidelna-hradecka",
+  "canteen_source": "hlidacstatu 39814625 (2026, rekonstrukce kuchyně)",
   "walk": {
    "jidelna-hradecka": 3.7,
    "futurum": 13.9,
@@ -279,6 +283,7 @@
   "level": "SŠ",
   "students_est": 461,
   "canteen": "jidelna-hradecka",
+  "canteen_source": "hlidacstatu 1228693 (2016), cenový dodatek 27093151 (2023)",
   "walk": {
    "jidelna-hradecka": 14.8,
    "futurum": 9.0,
@@ -310,6 +315,7 @@
   "level": "SŠ",
   "students_est": 510,
   "canteen": "jidelna-hradecka",
+  "canteen_source": "hlidacstatu 34864361 (2025)",
   "walk": {
    "jidelna-hradecka": 1.9,
    "futurum": 13.0,
@@ -371,6 +377,7 @@
   "level": "SŠ",
   "students_est": 345,
   "canteen": "jidelna-hradecka",
+  "canteen_source": "hlidacstatu 1275333 (2016, škola jen v názvu přílohy)",
   "walk": {
    "jidelna-hradecka": 1.6,
    "futurum": 13.0,
@@ -428,7 +435,7 @@
   "lon": 15.814155,
   "level": "SŠ",
   "students_est": 63,
-  "canteen": "jidelna-hradecka",
+  "canteen": "own",
   "walk": {
    "jidelna-hradecka": 13.4,
    "futurum": 17.7,
@@ -452,11 +459,12 @@
   "system": "bakalari",
   "url": "https://psjg.bakalari.cz/bakaweb",
   "public": false,
+  "note": "Bakaláři neodpovídají (6. 11. 2026 /bakaweb timeout i login) – zkusit později",
   "lat": 50.218099,
   "lon": 15.85465,
   "level": "SŠ",
   "students_est": 255,
-  "canteen": "jidelna-hradecka",
+  "canteen": null,
   "walk": {
    "jidelna-hradecka": 16.9,
    "futurum": 17.3,
@@ -486,6 +494,7 @@
   "level": "SŠ",
   "students_est": 510,
   "canteen": "jidelna-hradecka",
+  "canteen_source": "cenový dodatek hlidacstatu 27093143 (2023)",
   "walk": {
    "jidelna-hradecka": 13.3,
    "futurum": 15.5,
@@ -515,6 +524,7 @@
   "level": "SŠ",
   "students_est": 408,
   "canteen": "jidelna-hradecka",
+  "canteen_source": "hlidacstatu 1228897 (2016)",
   "walk": {
    "jidelna-hradecka": 1.9,
    "futurum": 13.0,
@@ -543,6 +553,7 @@
   "level": "SŠ",
   "students_est": 340,
   "canteen": "jidelna-hradecka",
+  "canteen_source": "hlidacstatu 1276133 (2016), příloha 9993083 (2019)",
   "walk": {
    "jidelna-hradecka": 1.6,
    "futurum": 12.8,
@@ -598,7 +609,8 @@
   "lon": 15.854915,
   "level": "SŠ",
   "students_est": 191,
-  "canteen": null,
+  "canteen": "jidelna-hradecka",
+  "canteen_source": "hlidacstatu 34855589 (2025)",
   "walk": {
    "jidelna-hradecka": 31.8,
    "futurum": 33.7,
@@ -628,7 +640,8 @@
   "lon": 15.836739,
   "level": "SŠ",
   "students_est": 935,
-  "canteen": "own",
+  "canteen": "jidelna-hradecka",
+  "canteen_source": "hlidacstatu 34791645 (2025)",
   "walk": {
    "jidelna-hradecka": 10.8,
    "futurum": 14.2,
@@ -656,7 +669,7 @@
   "lon": 15.804325,
   "level": "ZŠ",
   "students_est": 255,
-  "canteen": null,
+  "canteen": "own",
   "walk": {
    "jidelna-hradecka": 20.5,
    "futurum": 25.5,
@@ -684,7 +697,7 @@
   "lon": 15.845704,
   "level": "ZŠ",
   "students_est": 153,
-  "canteen": null,
+  "canteen": "own",
   "walk": {
    "jidelna-hradecka": 12.8,
    "futurum": 4.3,
@@ -796,7 +809,7 @@
   "lon": 15.810701,
   "level": "ZŠ",
   "students_est": 382,
-  "canteen": null,
+  "canteen": "own",
   "walk": {
    "jidelna-hradecka": 14.3,
    "futurum": 19.3,
@@ -824,7 +837,7 @@
   "lon": 15.854049,
   "level": "ZŠ",
   "students_est": 425,
-  "canteen": null,
+  "canteen": "own",
   "walk": {
    "jidelna-hradecka": 13.9,
    "futurum": 13.9,
@@ -1075,7 +1088,7 @@
   "lon": 15.849923,
   "level": "ZŠ",
   "students_est": 298,
-  "canteen": null,
+  "canteen": "own",
   "walk": {
    "jidelna-hradecka": 13.8,
    "futurum": 14.0,
@@ -1129,7 +1142,7 @@
   "lon": 15.836111,
   "level": "ZŠ",
   "students_est": 54,
-  "canteen": null,
+  "canteen": "own",
   "walk": {
    "jidelna-hradecka": 12.4,
    "futurum": 15.8,
@@ -1158,7 +1171,7 @@
   "lon": 15.834415,
   "level": "ZŠ",
   "students_est": 450,
-  "canteen": null,
+  "canteen": "own",
   "walk": {
    "jidelna-hradecka": 1.9,
    "futurum": 13.0,
@@ -1270,7 +1283,7 @@
   "lon": 15.884964,
   "level": "ZŠ",
   "students_est": 76,
-  "canteen": null,
+  "canteen": "own",
   "walk": {
    "jidelna-hradecka": 22.6,
    "futurum": 19.2,
@@ -1355,7 +1368,8 @@
   "lon": 15.834415,
   "level": "ZŠ",
   "students_est": 89,
-  "canteen": null,
+  "canteen": "jidelna-hradecka",
+  "canteen_source": "hlidacstatu 34868413 (2025)",
   "walk": {
    "jidelna-hradecka": 1.9,
    "futurum": 13.0,

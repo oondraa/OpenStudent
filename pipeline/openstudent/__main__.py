@@ -70,6 +70,31 @@ def _second_stage_only(schools, tts):
     return out
 
 
+LUNCH_MIN_ANSWERS = 10
+
+
+def _apply_lunch_answers(schools):
+    """Podíl strávníků školní jídelny z odpovědí v appce (/api/stats → lunch, jen souhrnné počty za školu).
+
+    Bez API_URL (lokálně) nebo s málo odpověďmi zůstává odhad z model.PARAMS["lunch_share"].
+    """
+    import os
+    api = os.environ.get("API_URL", "").rstrip("/")
+    if not api:
+        return
+    try:
+        lunch = json.loads(http.get(f"{api}/api/stats", ttl=0)).get("lunch", {})
+    except Exception as e:  # noqa: BLE001 – bez odpovědí se počítá s odhadem
+        print(f"  odpovědi o obědech nejdou načíst ({e}), počítám s odhadem", file=sys.stderr)
+        return
+    for s in schools:
+        a = lunch.get(s["id"], {})
+        n = sum(a.values())
+        if n >= LUNCH_MIN_ANSWERS:
+            s["lunch_share"] = round(a.get("school", 0) / n, 3)
+            print(f"  {s['id']}: {s['lunch_share']:.0%} chodí do školní jídelny ({n} odpovědí)")
+
+
 def cmd_forecast(a):
     day = dt.date.fromisoformat(a.date) if a.date else dt.date.today()
     if day.weekday() >= 5:
@@ -83,6 +108,7 @@ def cmd_forecast(a):
         d = json.loads(f.read_text(encoding="utf-8"))
         tts[d["school"]] = {c: {int(k): v for k, v in days.items()} for c, days in d["lessons"].items()}
     schools = _second_stage_only(schools, tts)
+    _apply_lunch_answers(schools)
     res = model.forecast(schools, tts, places, day.weekday())
     total = sum(s["students_est"] for s in schools)
     covered = sum(s["students_est"] for s in schools if s["id"] in tts)

@@ -18,7 +18,8 @@
       "migrations_dir": "migrations"
     }
   ],
-  // Login codes: per IP generous enough for a whole class behind a school NAT, per e-mail strict.
+  // New accounts and passkey sign-ins per IP: generous enough for a whole class behind a school NAT. Per user: Strava,
+  // orders, test pushes and bug reports.
   "ratelimits": [
     { "name": "LOGIN_IP_LIMIT", "namespace_id": "2001", "simple": { "limit": 30, "period": 60 } },
     { "name": "LOGIN_USER_LIMIT", "namespace_id": "2002", "simple": { "limit": 5, "period": 60 } }

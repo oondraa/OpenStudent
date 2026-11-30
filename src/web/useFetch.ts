@@ -53,5 +53,7 @@ export function useCachedFetch<T>(key: string | null, load: () => Promise<T>, on
     };
   }, [key, resumed]);
 
-  return { data, loading, error };
+  /** Loads again now (after a change the screen made itself). */
+  const reload = () => setResumed((n) => n + 1);
+  return { data, loading, error, reload };
 }

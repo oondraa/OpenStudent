@@ -1,15 +1,15 @@
 import { Hono, type Context } from "hono";
 import { deleteCookie, getCookie, setCookie } from "hono/cookie";
-import { codeHash, seal, unseal, type Session } from "./session";
+import { seal, unseal, type Session } from "./session";
 import { isPushEndpoint, sendPush } from "./push";
 import { TEST_FLAGS_HIDE, TEST_DAILY_MAX, TEST_KINDS, cleanNote, type TestItem, type TestKind } from "../shared/tests";
 import { iredoDelays, mhdDepartures } from "./live";
 import { parseCrowd } from "./menza";
 import { StravaBadCredentials, StravaOrderRefused, changeOrder, checkLogin, fetchLunches, fetchMenu, fetchPublicMenu } from "./strava";
-import { EMAIL, MailError, mailConfigured, sendMail } from "./mail";
+import { CHALLENGE_TTL, deviceLabel, finishLogin, finishRegistration, loginOptions, registrationOptions, type Challenge } from "./passkey";
 import { DATASETS, addDays, edgeCache, classGroups, classWeek, dataset, putDataset, schoolDay, schools, timetableOf, type SchoolTimetable } from "./data";
 import { notifyChanges } from "./notify";
-import type { SchoolInfo } from "../shared/types";
+import { HRADECKA, LUNCH_PLACES, type Canteen, type LunchPlace, type SchoolInfo } from "../shared/types";
 
 type Bindings = {
   SESSION_SECRET: string;
@@ -17,12 +17,6 @@ type Bindings = {
   VAPID_PRIVATE_JWK: string;
   /** Shared with the GitHub Action that runs the pipeline and uploads its data. */
   INGEST_TOKEN: string;
-  /** Gmail account + app password that sends the login codes (mail.ts). Without them: development mode. */
-  SMTP_USER?: string;
-  SMTP_PASS?: string;
-  SMTP_HOST?: string;
-  /** "1" = return the login code to the client (local development only, never in production). */
-  DEV_LOGIN?: string;
   TELEGRAM_BOT_TOKEN?: string;
   TELEGRAM_CHAT_ID?: string;
   DB: D1Database;
@@ -32,11 +26,11 @@ type Bindings = {
 type Env = { Bindings: Bindings; Variables: { session: Session } };
 
 const COOKIE = "ost";
+/** The passkey ceremony in progress (sealed challenge), between its two requests. */
+const CHALLENGE_COOKIE = "ostc";
 const MAX_AGE = 400 * 24 * 3600;
 const MAX_PUSH_DEVICES = 10;
-const CODE_TTL = 10 * 60_000;
-const CODE_ATTEMPTS = 5;
-const CODE_RESEND = 45_000;
+const MAX_PASSKEYS = 10;
 
 const app = new Hono<Env>().basePath("/api");
 
@@ -79,6 +73,24 @@ async function writeSession(c: Context<Env>, s: Session) {
   });
 }
 
+async function writeChallenge(c: Context<Env>, ch: Omit<Challenge, "expires">) {
+  setCookie(c, CHALLENGE_COOKIE, await seal<Challenge>({ ...ch, expires: Date.now() + CHALLENGE_TTL }, c.env.SESSION_SECRET, "webauthn-challenge"), {
+    httpOnly: true,
+    secure: new URL(c.req.url).protocol === "https:",
+    sameSite: "Strict",
+    path: "/api",
+    maxAge: CHALLENGE_TTL / 1000,
+  });
+}
+
+/** The challenge of the ceremony `kind`, once: the cookie is cleared whatever happens next. */
+async function takeChallenge(c: Context<Env>, kind: Challenge["kind"]) {
+  const token = getCookie(c, CHALLENGE_COOKIE);
+  deleteCookie(c, CHALLENGE_COOKIE, { path: "/api" });
+  const ch = token ? await unseal<Challenge>(token, c.env.SESSION_SECRET, "webauthn-challenge") : null;
+  return ch && ch.kind === kind && ch.expires > Date.now() ? ch : null;
+}
+
 const pragueToday = () => new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Prague" }).format(new Date());
 
 /** Monday of the week containing `date`, or of the current week in Prague (Saturday and Sunday: the next one). */
@@ -111,72 +123,52 @@ app.get("/schools/:school/groups", async (c) => {
 });
 
 /**
- * Step 1 of signing in: e-mail → a 6-digit code by e-mail. The same for a new and a returning student: whoever can
- * read the mailbox owns the account. Rate-limited per IP and per address.
+ * "Začít": a new anonymous account, no e-mail, no password. The student picks school and class next. Rate-limited per
+ * IP (generous: a whole class behind one school NAT).
  */
-app.post("/auth/start", async (c) => {
-  const { email: raw } = await c.req.json<{ email?: string }>().catch(() => ({ email: undefined }));
-  const email = typeof raw === "string" ? raw.trim().toLowerCase() : "";
-  if (!EMAIL.test(email)) return c.json({ error: "bad_email" }, 400);
-  const ip = c.req.header("cf-connecting-ip") ?? "local";
-  if ((await overLimit(c.env.LOGIN_IP_LIMIT, ip)) || (await overLimit(c.env.LOGIN_USER_LIMIT, `mail:${email}`)))
-    return c.json({ error: "rate_limited" }, 429);
-  const prev = await c.env.DB.prepare("SELECT sent FROM login_codes WHERE email = ?").bind(email).first<{ sent: number }>();
-  if (prev && Date.now() - prev.sent < CODE_RESEND) return c.json({ error: "too_soon", wait: Math.ceil((CODE_RESEND - (Date.now() - prev.sent)) / 1000) }, 429);
-  const code = String(crypto.getRandomValues(new Uint32Array(1))[0] % 1_000_000).padStart(6, "0");
-  await c.env.DB.prepare(
-    "INSERT INTO login_codes (email, hash, expires, attempts, sent) VALUES (?1, ?2, ?3, 0, ?4) ON CONFLICT(email) DO UPDATE SET hash = ?2, expires = ?3, attempts = 0, sent = ?4",
-  )
-    .bind(email, await codeHash(c.env.SESSION_SECRET, email, code), Date.now() + CODE_TTL, Date.now())
-    .run();
-  if (mailConfigured(c.env)) {
-    try {
-      await sendMail(
-        c.env,
-        email,
-        `${code} je tvůj kód do OpenŠtudentu`,
-        `Ahoj,\n\ntvůj kód pro přihlášení do OpenŠtudentu je:\n\n    ${code}\n\nPlatí 10 minut. Pokud ses nepřihlašoval(a), tenhle e-mail ignoruj.\n\nOpenŠtudent – rozvrh, obědy a volné učebny pro školy v Hradci Králové`,
-      );
-    } catch (e) {
-      console.error("mail", e instanceof MailError ? e.message : e);
-      return c.json({ error: "mail_failed" }, 502);
-    }
-    return c.json({ ok: true });
-  }
-  console.log(`login code for ${email}: ${code}`);
-  return c.json({ ok: true, dev: c.env.DEV_LOGIN === "1" ? code : undefined });
-});
-
-/** Step 2: the code → the session cookie. Creates the account on first sign-in. */
-app.post("/auth/verify", async (c) => {
-  const body = await c.req.json<{ email?: string; code?: string }>().catch(() => ({}) as { email?: string; code?: string });
-  const email = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
-  const code = typeof body.code === "string" ? body.code.replace(/\s/g, "") : "";
-  if (!EMAIL.test(email) || !/^\d{6}$/.test(code)) return c.json({ error: "bad_code" }, 400);
-  const row = await c.env.DB.prepare("SELECT hash, expires, attempts FROM login_codes WHERE email = ?").bind(email).first<{ hash: string; expires: number; attempts: number }>();
-  if (!row || row.expires < Date.now() || row.attempts >= CODE_ATTEMPTS) return c.json({ error: "code_expired" }, 400);
-  if (!(await sameSecret(row.hash, await codeHash(c.env.SESSION_SECRET, email, code)))) {
-    await c.env.DB.prepare("UPDATE login_codes SET attempts = attempts + 1 WHERE email = ?").bind(email).run();
-    return c.json({ error: "bad_code", left: CODE_ATTEMPTS - row.attempts - 1 }, 400);
-  }
+app.post("/auth/anon", async (c) => {
+  if (await overLimit(c.env.LOGIN_IP_LIMIT, c.req.header("cf-connecting-ip") ?? "local")) return c.json({ error: "rate_limited" }, 429);
+  const id = crypto.randomUUID();
   const now = Date.now();
-  await c.env.DB.batch([
-    c.env.DB.prepare("DELETE FROM login_codes WHERE email = ?").bind(email),
-    c.env.DB.prepare("INSERT INTO users (id, email, first_seen, last_seen) VALUES (?, ?, ?, ?) ON CONFLICT(email) DO UPDATE SET last_seen = excluded.last_seen").bind(
-      crypto.randomUUID(),
-      email,
-      now,
-      now,
-    ),
-  ]);
-  const user = await c.env.DB.prepare("SELECT id FROM users WHERE email = ?").bind(email).first<{ id: string }>();
-  await writeSession(c, { userId: user!.id });
+  await c.env.DB.prepare("INSERT INTO users (id, first_seen, last_seen) VALUES (?, ?, ?)").bind(id, now, now).run();
+  await writeSession(c, { userId: id });
   return c.json({ ok: true });
 });
 
+/** Signing in on another device, step 1: a challenge for any passkey of this site (no username needed). */
+app.post("/auth/passkey/options", async (c) => {
+  if (await overLimit(c.env.LOGIN_IP_LIMIT, c.req.header("cf-connecting-ip") ?? "local")) return c.json({ error: "rate_limited" }, 429);
+  const options = await loginOptions(c.req.url);
+  await writeChallenge(c, { challenge: options.challenge, kind: "login" });
+  return c.json(options);
+});
+
+/** Step 2: the signed challenge -> the session of the account the passkey belongs to. */
+app.post("/auth/passkey/verify", async (c) => {
+  const ch = await takeChallenge(c, "login");
+  const body = await c.req.json().catch(() => null);
+  if (!ch || !body || typeof body.id !== "string") return c.json({ error: "passkey_failed" }, 400);
+  const userId = await finishLogin(c.env.DB, c.req.url, ch, body).catch((e) => {
+    console.error("passkey login", e);
+    return null;
+  });
+  if (!userId) return c.json({ error: "passkey_failed" }, 400);
+  await c.env.DB.prepare("UPDATE users SET last_seen = ? WHERE id = ?").bind(Date.now(), userId).run();
+  await writeSession(c, { userId });
+  return c.json({ ok: true });
+});
+
+/**
+ * Signing out. An account without a passkey can never be reached again after that, so it is deleted right away
+ * (the app warns first).
+ */
 app.post("/logout", async (c) => {
   const s = await readSession(c);
-  if (s) await c.env.DB.prepare("DELETE FROM push_subscriptions WHERE user_id = ?").bind(s.userId).run();
+  if (s) {
+    const keys = await c.env.DB.prepare("SELECT COUNT(*) AS n FROM passkeys WHERE user_id = ?").bind(s.userId).first<{ n: number }>();
+    if (keys?.n) await c.env.DB.prepare("DELETE FROM push_subscriptions WHERE user_id = ?").bind(s.userId).run();
+    else await deleteAccount(c.env.DB, s.userId);
+  }
   deleteCookie(c, COOKIE, { path: "/api" });
   return c.json({ ok: true });
 });
@@ -185,15 +177,19 @@ app.get("/push/key", (c) => c.json({ key: c.env.VAPID_PUBLIC_KEY }));
 
 /** Usage numbers for the promo site: aggregates only. */
 app.get("/stats", async (c) => {
-  const [total, bySchool] = await c.env.DB.batch<{ n: number; school?: string }>([
+  const [total, bySchool, lunch] = await c.env.DB.batch<{ n: number; school?: string; lunch?: LunchPlace }>([
     c.env.DB.prepare("SELECT COUNT(*) AS n FROM users"),
     c.env.DB.prepare("SELECT school, COUNT(*) AS n FROM users WHERE school IS NOT NULL GROUP BY school"),
+    c.env.DB.prepare("SELECT school, lunch, COUNT(*) AS n FROM users WHERE school IS NOT NULL AND lunch IS NOT NULL GROUP BY school, lunch"),
   ]);
   const per: Record<string, number> = {};
   for (const r of bySchool.results) per[r.school!] = r.n;
+  // Where students say they eat, per school: the pipeline turns it into each school's share of canteen eaters.
+  const lunchPer: Record<string, Partial<Record<LunchPlace, number>>> = {};
+  for (const r of lunch.results) (lunchPer[r.school!] ??= {})[r.lunch!] = r.n;
   c.header("access-control-allow-origin", "*");
   c.header("cache-control", "public, max-age=300");
-  return c.json({ users: total.results[0]?.n ?? 0, schools: per });
+  return c.json({ users: total.results[0]?.n ?? 0, schools: per, lunch: lunchPer });
 });
 
 /**
@@ -219,6 +215,41 @@ app.get("/ends", async (c) => {
   const date = /^\d{4}-\d{2}-\d{2}$/.test(c.req.query("date") ?? "") ? c.req.query("date")! : pragueToday();
   const all = (await dataset<Record<string, { school: string; size: number; classes: Record<string, string> }[]>>(c.env.DB, "ends")) ?? {};
   return c.json({ date, dates: Object.keys(all), schools: all[date] ?? [] }, 200, { "cache-control": "public, max-age=600" });
+});
+
+/**
+ * Any class's timetable of a week, for other apps (OpenSISAKHK follows friends' and siblings' classes). Built from the
+ * schools' public timetables, so public too. Same shape as /timetable. Without `week`: the current week (weekend: the
+ * next one). `groups` (comma-separated) filters like a student's own groups; without it, all lessons.
+ */
+app.get("/public/timetable/:school/:class", async (c) => {
+  c.header("access-control-allow-origin", "*");
+  const week = weekStart(c.req.query("week"));
+  const school = await schoolOf(c.env.DB, c.req.param("school"));
+  const cls = c.req.param("class");
+  if (!school) return c.json({ week, days: [], error: "bad_school" }, 404);
+  if (!school.classes.includes(cls)) return c.json({ week, days: [], error: "bad_class" }, 404);
+  const tt = await timetableOf(c.env.DB, school.id);
+  if (!tt) return c.json({ week, days: [], error: "no_data" });
+  const groups = (c.req.query("groups") ?? "").split(",").map((g) => g.trim()).filter(Boolean).slice(0, 20);
+  return c.json(
+    { week, school: school.id, class: cls, days: classWeek(tt, cls, week, groups), fetched: tt.fetched, weeks: Object.keys(tt.weeks).sort() },
+    200,
+    { "cache-control": "public, max-age=600" },
+  );
+});
+
+/**
+ * When each school's timetable last changed, for apps that follow classes (OpenSISAKHK): poll this one small
+ * response, fetch /public/timetable only for schools whose hash moved. Data changes only when the pipeline uploads
+ * (around 2:15, 5:40 Prague on school days, Sunday 17:00 UTC), so polling more often than every ~15 min is wasted.
+ */
+app.get("/public/versions", async (c) => {
+  c.header("access-control-allow-origin", "*");
+  const rows = await c.env.DB.prepare("SELECT name, hash, updated FROM datasets WHERE name LIKE 'tt-%'").all<{ name: string; hash: string; updated: number }>();
+  const schools: Record<string, { hash: string; updated: string }> = {};
+  for (const r of rows.results) schools[r.name.slice(3)] = { hash: r.hash, updated: new Date(r.updated).toISOString() };
+  return c.json({ schools }, 200, { "cache-control": "public, max-age=300" });
 });
 
 // ---------- internal: the pipeline (GitHub Action) uploads its data ----------
@@ -258,15 +289,15 @@ app.use("/*", async (c, next) => {
 });
 
 interface UserRow {
-  email: string;
   name: string | null;
   school: string | null;
   class: string | null;
   groups: string;
+  lunch: LunchPlace | null;
   tests_blocked: number;
 }
 const userOf = (db: D1Database, id: string) =>
-  db.prepare("SELECT email, name, school, class, groups, tests_blocked FROM users WHERE id = ?").bind(id).first<UserRow>();
+  db.prepare("SELECT name, school, class, groups, lunch, tests_blocked FROM users WHERE id = ?").bind(id).first<UserRow>();
 
 async function schoolOf(db: D1Database, id: string | null): Promise<SchoolInfo | null> {
   if (!id) return null;
@@ -290,12 +321,16 @@ app.get("/me", async (c) => {
   }
   await c.env.DB.prepare("UPDATE users SET last_seen = ? WHERE id = ?").bind(Date.now(), userId).run();
   const push = await c.env.DB.prepare("SELECT COUNT(*) AS n FROM push_subscriptions WHERE user_id = ?").bind(userId).first<{ n: number }>();
+  const passkeys = await c.env.DB.prepare("SELECT id, label, created, last_used FROM passkeys WHERE user_id = ? ORDER BY created")
+    .bind(userId)
+    .all<{ id: string; label: string; created: number; last_used: number | null }>();
   return c.json({
-    email: u.email,
     name: u.name,
+    passkeys: passkeys.results.map((p) => ({ id: p.id, label: p.label, created: p.created, lastUsed: p.last_used })),
     school: await schoolOf(c.env.DB, u.school),
     class: u.class,
     groups: JSON.parse(u.groups) as string[],
+    lunch: u.lunch,
     pushDevices: push?.n ?? 0,
     strava: !!c.get("session").strava,
   });
@@ -303,7 +338,7 @@ app.get("/me", async (c) => {
 
 /** School + class (+ groups, nickname). The class has to exist in the school's published timetable. */
 app.post("/me/profile", async (c) => {
-  const body = await c.req.json<{ school?: unknown; cls?: unknown; groups?: unknown; name?: unknown }>().catch(() => null);
+  const body = await c.req.json<{ school?: unknown; cls?: unknown; groups?: unknown; name?: unknown; lunch?: unknown }>().catch(() => null);
   const { userId } = c.get("session");
   const cur = await userOf(c.env.DB, userId);
   if (!body || !cur) return c.json({ error: "bad_request" }, 400);
@@ -314,24 +349,52 @@ app.post("/me/profile", async (c) => {
   if (cls !== null && school.supported && !school.classes.includes(cls)) return c.json({ error: "bad_class" }, 400);
   const groups = Array.isArray(body.groups) ? body.groups.filter((g): g is string => typeof g === "string" && g.length <= 20).slice(0, 20) : JSON.parse(cur.groups);
   const name = typeof body.name === "string" ? body.name.trim().slice(0, 40) || null : cur.name;
+  // Another school: ask again where they eat (the answer was about the old one).
+  const lunch = LUNCH_PLACES.includes(body.lunch as LunchPlace) ? (body.lunch as LunchPlace) : schoolId === cur.school ? cur.lunch : null;
   // Another school or class: the canteen account belongs to the old school's canteen.
   if (schoolId !== cur.school && c.get("session").strava) await writeSession(c, { ...c.get("session"), strava: undefined });
-  await c.env.DB.prepare("UPDATE users SET school = ?, class = ?, groups = ?, name = ? WHERE id = ?")
-    .bind(schoolId, cls, JSON.stringify(cls === cur.class && schoolId === cur.school ? groups : Array.isArray(body.groups) ? groups : []), name, userId)
+  await c.env.DB.prepare("UPDATE users SET school = ?, class = ?, groups = ?, name = ?, lunch = ? WHERE id = ?")
+    .bind(schoolId, cls, JSON.stringify(cls === cur.class && schoolId === cur.school ? groups : Array.isArray(body.groups) ? groups : []), name, lunch, userId)
     .run();
   return c.json({ ok: true });
 });
 
 /** Deletes the account and everything that belongs to it. */
 app.post("/me/delete", async (c) => {
-  const { userId } = c.get("session");
-  await c.env.DB.batch([
-    c.env.DB.prepare("DELETE FROM test_flags WHERE user_id = ?").bind(userId),
-    c.env.DB.prepare("DELETE FROM tests WHERE author = ?").bind(userId),
-    c.env.DB.prepare("DELETE FROM push_subscriptions WHERE user_id = ?").bind(userId),
-    c.env.DB.prepare("DELETE FROM users WHERE id = ?").bind(userId),
-  ]);
+  await deleteAccount(c.env.DB, c.get("session").userId);
   deleteCookie(c, COOKIE, { path: "/api" });
+  return c.json({ ok: true });
+});
+
+/** Adding a passkey, step 1 (Settings -> "Přidat passkey"): options for this account. */
+app.post("/me/passkey/options", async (c) => {
+  const { userId } = c.get("session");
+  const u = await userOf(c.env.DB, userId);
+  if (!u) return c.json({ error: "unauthenticated" }, 401);
+  const n = await c.env.DB.prepare("SELECT COUNT(*) AS n FROM passkeys WHERE user_id = ?").bind(userId).first<{ n: number }>();
+  if ((n?.n ?? 0) >= MAX_PASSKEYS) return c.json({ error: "too_many" }, 409);
+  const school = await schoolOf(c.env.DB, u.school);
+  // What the phone shows in its passkey list next to "OpenŠtudent": whose account it is.
+  const display = [u.name, school?.nick, u.class].filter(Boolean).join(" · ") || "Študent";
+  const options = await registrationOptions(c.env.DB, c.req.url, userId, display);
+  await writeChallenge(c, { challenge: options.challenge, kind: "register", userId });
+  return c.json(options);
+});
+
+/** Step 2: the new passkey, verified and stored. */
+app.post("/me/passkey", async (c) => {
+  const ch = await takeChallenge(c, "register");
+  const body = await c.req.json().catch(() => null);
+  if (!ch || ch.userId !== c.get("session").userId || !body || typeof body.id !== "string") return c.json({ error: "passkey_failed" }, 400);
+  const ok = await finishRegistration(c.env.DB, c.req.url, ch, body, deviceLabel(c.req.header("user-agent"))).catch((e) => {
+    console.error("passkey register", e);
+    return false;
+  });
+  return ok ? c.json({ ok: true }) : c.json({ error: "passkey_failed" }, 400);
+});
+
+app.post("/me/passkey/:id/delete", async (c) => {
+  await c.env.DB.prepare("DELETE FROM passkeys WHERE id = ? AND user_id = ?").bind(c.req.param("id"), c.get("session").userId).run();
   return c.json({ ok: true });
 });
 
@@ -356,8 +419,14 @@ app.get("/school/week", async (c) => {
 
 // ---------- canteen (Strava.cz) ----------
 
-async function canteenOf(c: Context<Env>) {
+/**
+ * The canteen the student eats in: what they told the app, otherwise their school's (from the register and the
+ * canteen's contracts). "Jinam" / "nechodím": none.
+ */
+async function canteenOf(c: Context<Env>): Promise<Canteen | null> {
   const u = await userOf(c.env.DB, c.get("session").userId);
+  if (u?.lunch === "hradecka") return HRADECKA;
+  if (u?.lunch === "other" || u?.lunch === "none") return null;
   return (await schoolOf(c.env.DB, u?.school ?? null))?.canteen ?? null;
 }
 
@@ -419,7 +488,8 @@ app.get("/canteen", async (c) => {
 /** How busy the student's canteen will be (forecast from timetables, not a live count). */
 app.get("/canteen/crowd", async (c) => {
   const canteen = await canteenOf(c);
-  const m = await dataset(c.env.DB, "menza");
+  // No canteen: nothing, not some other canteen's crowd.
+  const m = canteen ? await dataset(c.env.DB, "menza") : null;
   return c.json(parseCrowd(m, pragueToday(), canteen?.id), 200, { "cache-control": "private, max-age=600" });
 });
 
@@ -579,6 +649,16 @@ app.post("/push/test", async (c) => {
   await Promise.all(valid.map(({ endpoint }) => sendPush(endpoint, keys)));
   return c.json({ sent: valid.length });
 });
+
+async function deleteAccount(db: D1Database, userId: string) {
+  await db.batch([
+    db.prepare("DELETE FROM test_flags WHERE user_id = ?").bind(userId),
+    db.prepare("DELETE FROM tests WHERE author = ?").bind(userId),
+    db.prepare("DELETE FROM push_subscriptions WHERE user_id = ?").bind(userId),
+    db.prepare("DELETE FROM passkeys WHERE user_id = ?").bind(userId),
+    db.prepare("DELETE FROM users WHERE id = ?").bind(userId),
+  ]);
+}
 
 // ---------- bug reports ----------
 

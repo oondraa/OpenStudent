@@ -1,26 +1,31 @@
--- OpenŠtudent: students sign up with any e-mail (no school login), then pick their school and class.
+-- OpenŠtudent: anonymous accounts (no e-mail, no school login): a student taps "Začít" and picks school and class.
+-- A passkey (optional) brings the same account to another device.
 
 CREATE TABLE users (
   id TEXT PRIMARY KEY,                 -- random UUID
-  email TEXT NOT NULL UNIQUE,          -- lower-cased; only used to send the login code
   name TEXT,                           -- optional nickname shown next to tests they add
   school TEXT,                         -- school id from the catalog (datasets "schools"), NULL until chosen
   class TEXT,                          -- class name as the school writes it ("2.A", "T3")
   groups TEXT NOT NULL DEFAULT '[]',   -- JSON: the student's groups in split lessons ("2A1", "Aj2")
+  lunch TEXT,                          -- where they eat: 'school' | 'hradecka' | 'other' | 'none', NULL = not asked yet
   first_seen INTEGER NOT NULL,
   last_seen INTEGER NOT NULL,
   tests_blocked INTEGER NOT NULL DEFAULT 0  -- set by hand for a spammer
 );
 CREATE INDEX users_class ON users (school, class);
 
--- Pending login codes: only a salted hash, valid for a few minutes, a few attempts.
-CREATE TABLE login_codes (
-  email TEXT PRIMARY KEY,
-  hash TEXT NOT NULL,
-  expires INTEGER NOT NULL,
-  attempts INTEGER NOT NULL DEFAULT 0,
-  sent INTEGER NOT NULL
+-- Passkeys (WebAuthn) of an account: sign in on another device without e-mail or password.
+CREATE TABLE passkeys (
+  id TEXT PRIMARY KEY,                 -- credential id, base64url
+  user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  public_key TEXT NOT NULL,            -- COSE public key, base64url
+  counter INTEGER NOT NULL DEFAULT 0,
+  transports TEXT NOT NULL DEFAULT '[]',
+  label TEXT NOT NULL DEFAULT '',      -- device it was made on ("iPhone", "Android"), for the list in Settings
+  created INTEGER NOT NULL,
+  last_used INTEGER
 );
+CREATE INDEX passkeys_user ON passkeys (user_id);
 
 CREATE TABLE push_subscriptions (
   endpoint TEXT PRIMARY KEY,

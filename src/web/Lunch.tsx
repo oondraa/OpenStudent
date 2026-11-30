@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { api, cache, type CanteenResponse } from "./api";
+import { api, cache, type CanteenResponse, type Me } from "./api";
+import { LunchPlaceSection } from "./LunchPlace";
 import type { Meal, MenuDay } from "../worker/strava";
 import { STEP, type Crowd, type CrowdDay } from "../worker/menza";
 import { DayStrip, Empty, LargeHeader, SkeletonList } from "./ui";
@@ -33,6 +34,20 @@ type Pending = { day: MenuDay; meal: Meal | null; from: Meal | null };
 export function Lunch({ onError }: { onError: (e: unknown) => boolean }) {
   const menu = useCachedFetch<CanteenResponse>("canteen", api.canteen, onError);
   const crowd = useCachedFetch<Crowd>("canteen-crowd", api.canteenCrowd, () => true);
+  const me = useCachedFetch<Me>("me", api.me, onError);
+  // Asked once, on top of the menu; the answer can be changed in Settings.
+  const ask = me.data && me.data.school && me.data.lunch === null && (
+    <LunchPlaceSection
+      me={me.data}
+      onError={onError}
+      onSaved={() => {
+        setFresh(null);
+        me.reload();
+        menu.reload();
+        crowd.reload();
+      }}
+    />
+  );
   const [fresh, setFresh] = useState<CanteenResponse | null>(null);
   const data = fresh ?? menu.data;
   const [picked, setPicked] = useState<string | null>(null);
@@ -66,21 +81,30 @@ export function Lunch({ onError }: { onError: (e: unknown) => boolean }) {
     </LargeHeader>
   );
 
-  // No school canteen known (the school doesn't use Strava, or eats somewhere we don't know): nothing to show.
-  if (data && !data.connected && !data.canteen?.strava)
+  // No canteen to show: the student doesn't eat in one, or we don't know theirs (or it isn't on Strava.cz).
+  if (data && !data.connected && !data.canteen?.strava) {
+    const lunch = me.data?.lunch;
     return (
       <div className="screen">
         {header}
         <div className="scroll">
+          {ask}
           <Empty
             icon={<UtensilsIcon size={40} />}
-            title="Jídelníček neznáme"
-            text="Tvoje škola nemá jídelnu na Strava.cz, nebo nevíme, kam chodíte na oběd."
+            title={lunch === "none" ? "Na obědy nechodíš" : lunch === "other" ? "Obědváš jinde" : "Jídelníček neznáme"}
+            text={
+              lunch === "none" || lunch === "other"
+                ? "Změníš to v Nastavení."
+                : data.canteen
+                  ? "Tvoje jídelna nemá jídelníček na Strava.cz."
+                  : "Nevíme, kam se od vás chodí na oběd. Odpověz nahoře a ukážeme správnou jídelnu."
+            }
           />
-          <CrowdCard crowd={crowd.data} date={selected} />
+          {data.canteen && <CrowdCard crowd={crowd.data} date={selected} />}
         </div>
       </div>
     );
+  }
 
   const ordered = day?.meals.find((m) => m.ordered) ?? null;
   const editable = !!day?.meals.some((m) => m.editable);
@@ -90,6 +114,7 @@ export function Lunch({ onError }: { onError: (e: unknown) => boolean }) {
       <div className="scroll">
         {menu.error && !fresh && <p className="banner">Obědy se nepodařilo obnovit. Zobrazuji poslední uložené.</p>}
         {msg && <p className={`banner ${msg.ok ? "ok" : "bad"}`}>{msg.text}</p>}
+        {ask}
         {!data && menu.loading ? (
           <SkeletonList count={3} />
         ) : !day ? (

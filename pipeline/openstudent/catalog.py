@@ -17,6 +17,27 @@ REGISTER = ROOT / "data" / "schools_hk_register.json"
 CATALOG = ROOT / "data" / "schools.json"
 PLACES = ROOT / "data" / "places.json"
 
+# Kdo se stravuje v Jídelně Hradecká (krajská ŠJ, Hradecká 1219, IČO 49335499): jen školy se smlouvou o školním
+# stravování žáků v registru smluv (dohledáno přes Hlídač státu 30. 11. 2026). Hodnota = id smlouvy + rok, ať jde ověřit.
+# Odhad podle docházkové vzdálenosti už se nepoužívá: chodit do Hradecké se dá jen se smlouvou školy.
+HRADECKA_CONTRACTS: dict[str, str] = {
+    "bisgym": "smlouvy.gov.cz 34864377 (2025)",
+    "gbn": "hlidacstatu 1227893 (2016)",
+    "supshnn": "hlidacstatu 1228693 (2016), cenový dodatek 27093151 (2023)",
+    "kyberna": "hlidacstatu 34864361 (2025)",
+    "oahk": "hlidacstatu 1276661 (2016)",
+    "sspp": "hlidacstatu 1276133 (2016), příloha 9993083 (2019)",
+    "sionhs": "hlidacstatu 1228897 (2016)",
+    "spsstav": "cenový dodatek hlidacstatu 27093143 (2023)",
+    "szs": "hlidacstatu 34791645 (2025)",
+    "vizual": "hlidacstatu 34855589 (2025)",
+    "zs-diakonie": "hlidacstatu 34868413 (2025)",
+    # jen dočasně „po dobu rekonstrukce kuchyně“, smlouva 39814625 podepsaná 28. 8. 2026 – po rekonstrukci zpět na vlastní
+    "hradebni": "hlidacstatu 39814625 (2026, rekonstrukce kuchyně)",
+    # smlouva 1275333 (2016) má jen předmět „žáci“, škola je jen v názvu přílohy („Speciální škola“)
+    "specialni": "hlidacstatu 1275333 (2016, škola jen v názvu přílohy)",
+}
+
 # klíč = doména z e-mailu v rejstříku
 SOURCES: dict[str, dict] = {
     # ---------- střední školy ----------
@@ -99,7 +120,6 @@ NICK = {
 
 # Kam se chodí na oběd. own = vlastní jídelna školy (z rejstříku), jinak Jídelna Hradecká,
 # pokud je do 15 min pěšky (stravuje žáky krajských, církevních a soukromých SŠ).
-HRADECKA_MAX_WALK_MIN = 20
 
 OC = [  # obchodní centra – adresní body RÚIAN (ČÚZK), ověřeno 5. 11. 2026
     {"id": "futurum", "name": "OC Futurum (Brněnská 1825)", "kind": "oc", "lat": 50.19701, "lon": 15.84893},
@@ -149,7 +169,8 @@ def build() -> list[dict]:
         if r["druh"] == "SŠ" and r["ruian"]:
             o["ruian"] = r["ruian"][0]  # pro smíšené organizace bereme budovu SŠ
 
-    own_canteen = {c["redIzo"] for c in canteens if c["druh"] == "jídelna"}
+    # Vlastní jídelna i výdejna (jídlo dovezené odjinud) = žáci obědvají ve své škole.
+    own_canteen = {c["redIzo"] for c in canteens if c["druh"] in ("jídelna", "výdejna")}
     hradecka = next(c for c in canteens if "Hradecká 1219" in c["nazev"])
     lat, lon = ruian_point(hradecka["ruian"][0]) or (50.1985, 15.8475)
     places = [{"id": "jidelna-hradecka", "name": "Jídelna Hradecká (Hradecká 1219)", "kind": "canteen",
@@ -164,13 +185,13 @@ def build() -> list[dict]:
         s = {**o, **src, "lat": p[0] if p else None, "lon": p[1] if p else None,
              "level": "SŠ" if "SŠ" in o["types"] or "VOŠ" in o["types"] else "ZŠ"}
         s["students_est"] = round(sum(o["capacity"].values()) * 0.85)  # rejstřík má jen max. kapacitu
-        if o["redIzo"] in own_canteen:
-            s["canteen"] = "own"
-        elif p and s["level"] == "SŠ" and walk_min(s, places[0]) <= HRADECKA_MAX_WALK_MIN:
-            # Hradecká stravuje žáky krajských/církevních/soukromých škol (vnitřní řád) – městské ZŠ ne
+        if s["id"] in HRADECKA_CONTRACTS:
             s["canteen"] = "jidelna-hradecka"
+            s["canteen_source"] = HRADECKA_CONTRACTS[s["id"]]
+        elif o["redIzo"] in own_canteen:
+            s["canteen"] = "own"
         else:
-            s["canteen"] = None
+            s["canteen"] = None  # nevíme: model je do žádné jídelny nepočítá
         if p:
             s["walk"] = {pl["id"]: walk_min(s, pl) for pl in places}
         out.append(s)

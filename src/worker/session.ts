@@ -1,7 +1,8 @@
 import type { StravaCred } from "./strava";
 
 // The session lives only inside this encrypted cookie on the student's device. Unlike OpenSISAKHK there's no school
-// password in it: the student signed in with an e-mail code, the cookie just says who they are.
+// password in it: the account is anonymous (no e-mail), the cookie just says which one it is. A passkey brings the
+// same account to another device.
 export interface Session {
   userId: string;
   /** Canteen login (Strava.cz), only once connected in Settings. Lives only in this cookie, never on the server. */
@@ -9,7 +10,7 @@ export interface Session {
 }
 
 /** What a sealed value is for. Each purpose gets its own key. */
-export type Purpose = "session-cookie" | "login-code";
+export type Purpose = "session-cookie" | "webauthn-challenge";
 
 const enc = new TextEncoder();
 const dec = new TextDecoder();
@@ -59,11 +60,4 @@ export async function unseal<T = Session>(token: string, secret: string, purpose
   } catch {
     return null;
   }
-}
-
-/** HMAC of a login code (keyed by the server secret and the e-mail), so the stored value is useless on its own. */
-export async function codeHash(secret: string, email: string, code: string) {
-  const key = await crypto.subtle.importKey("raw", enc.encode(`login-code\0${secret}`), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
-  const sig = await crypto.subtle.sign("HMAC", key, enc.encode(`${email}\0${code}`));
-  return b64url(new Uint8Array(sig));
 }

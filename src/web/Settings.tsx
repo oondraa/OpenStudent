@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
+import { browserSupportsWebAuthn, startRegistration } from "@simplewebauthn/browser";
 import { api, cache, type Me } from "./api";
 import { SchoolLogo, SchoolPicker } from "./ClassPrompt";
+import { LunchPlaceSection } from "./LunchPlace";
 import { Chevron, LargeHeader, Section, Segmented, Switch } from "./ui";
 import { savedTheme, setTheme, setUi, useLook, useUi, type Theme, type Ui } from "./theme";
 import { ICON_GROUPS, ICONS, iconUrl, resolveIcon, savedIcon, setIcon, type IconChoice } from "./appIcon";
@@ -63,6 +65,38 @@ export function Settings({ onError, onLogout, layout, onLayout, onOrder }: {
     }
   }
 
+  const [passkeyBusy, setPasskeyBusy] = useState(false);
+  const [passkeyMsg, setPasskeyMsg] = useState<string | null>(null);
+  const passkeys = me.data?.passkeys ?? [];
+
+  async function addPasskey() {
+    setPasskeyBusy(true);
+    setPasskeyMsg(null);
+    try {
+      const optionsJSON = await api.passkeyAddOptions();
+      await api.passkeyAdd(await startRegistration({ optionsJSON }));
+      me.reload();
+      setPasskeyMsg("Hotovo. Na jiném zařízení otevři OpenŠtudent a dej „Už mám OpenŠtudent na jiném zařízení“.");
+    } catch (e) {
+      const err = e as Error;
+      if (onError(e) || err.name === "NotAllowedError" || err.name === "AbortError") return;
+      setPasskeyMsg(err.name === "InvalidStateError" ? "Tohle zařízení už passkey má." : "Passkey se nepodařilo přidat.");
+    } finally {
+      setPasskeyBusy(false);
+    }
+  }
+
+  async function removePasskey(id: string) {
+    if (!confirm("Odebrat passkey? Na tom zařízení se pak do účtu nepřihlásíš.")) return;
+    await api.passkeyDelete(id).catch(onError);
+    me.reload();
+  }
+
+  function logout() {
+    if (!passkeys.length && !confirm("Účet nemá passkey, takže se do něj po odhlášení už nedostaneš a smaže se (i testy, které jsi přidal(a)). Odhlásit?")) return;
+    onLogout();
+  }
+
   const isIos = /iPhone|iPad/.test(navigator.userAgent);
   const standalone = matchMedia("(display-mode: standalone)").matches;
 
@@ -81,8 +115,7 @@ export function Settings({ onError, onLogout, layout, onLayout, onOrder }: {
           <div>
             <p className="profile-name">{me.data?.school?.nick ?? "Škola nevybraná"}</p>
             <p className="profile-meta">
-              {myClass ? `${myClass} · ` : ""}
-              {me.data?.email ?? ""}
+              {myClass ?? "Třída nevybraná"}
             </p>
           </div>
         </div>
@@ -109,6 +142,14 @@ export function Settings({ onError, onLogout, layout, onLayout, onOrder }: {
             <Chevron />
           </button>
         </Section>
+        {me.data?.school && (
+          <LunchPlaceSection
+            me={me.data}
+            onError={onError}
+            title="Obědy"
+            onSaved={() => me.reload()}
+          />
+        )}
         {picking && (
           <SchoolPicker
             me={me.data}
@@ -230,9 +271,9 @@ export function Settings({ onError, onLogout, layout, onLayout, onOrder }: {
         <Section title="Soukromí">
           <div className="privacy">
             <p>
-              <b>Co ukládáme:</b> tvůj e-mail (jen kvůli přihlášení), školu, třídu a skupiny, které si vybereš, a u
-              zapnutých notifikací adresu pro doručení do tohohle zařízení. Žádné heslo: při přihlášení ti pokaždé přijde
-              kód.
+              <b>Co ukládáme:</b> jen školu, třídu a skupiny, které si vybereš, u zapnutých notifikací adresu pro
+              doručení do tohohle zařízení a u passkey jeho veřejný klíč. Žádný e-mail, jméno ani heslo: účet je
+              anonymní.
             </p>
             <p>
               <b>Odkud jsou data:</b> rozvrhy jen z veřejných rozvrhů, které školy samy zveřejňují bez přihlášení
@@ -243,7 +284,8 @@ export function Settings({ onError, onLogout, layout, onLayout, onOrder }: {
               v tomhle zařízení. Server je neukládá.
             </p>
             <p>
-              Odhlášením se smaže odběr notifikací. Smazáním účtu všechno, co o tobě máme.{" "}
+              Odhlášením se smaže odběr notifikací (účet bez passkey se smaže celý). Smazáním účtu všechno, co o tobě
+              máme.{" "}
               <a href="https://github.com/oondraa/OpenStudent" target="_blank" rel="noreferrer">
                 Zdrojový kód je veřejný.
               </a>
@@ -263,14 +305,44 @@ export function Settings({ onError, onLogout, layout, onLayout, onOrder }: {
           </a>
         </Section>
 
+        {browserSupportsWebAuthn() && (
+          <Section
+            title="Účet na dalších zařízeních"
+            footer={
+              passkeyMsg ??
+              (passkeys.length
+                ? "Na jiném zařízení otevři OpenŠtudent a dej „Už mám OpenŠtudent na jiném zařízení“."
+                : "Účet je zatím jen v tomhle zařízení. S passkey (otisk prstu, obličej nebo PIN telefonu) ho otevřeš i jinde a neztratíš ho. Žádný e-mail ani heslo.")
+            }
+          >
+            {passkeys.map((p) => (
+              <div className="row" key={p.id}>
+                <span className="row-main">
+                  <span className="row-title">Passkey · {p.label}</span>
+                  <span className="row-sub">přidán {new Date(p.created).toLocaleDateString("cs-CZ")}</span>
+                </span>
+                <button className="row-action destructive" onClick={() => removePasskey(p.id)}>
+                  Odebrat
+                </button>
+              </div>
+            ))}
+            <button className="row more-row" onClick={addPasskey} disabled={passkeyBusy}>
+              <span className="row-main">
+                <span className="row-title">{passkeyBusy ? "Čekám na telefon…" : passkeys.length ? "Přidat další passkey" : "Přidat passkey"}</span>
+              </span>
+              <Chevron />
+            </button>
+          </Section>
+        )}
+
         <Section>
-          <button className="row row-button destructive" onClick={onLogout}>
+          <button className="row row-button destructive" onClick={logout}>
             Odhlásit se
           </button>
           <button
             className="row row-button destructive"
             onClick={async () => {
-              if (!confirm("Opravdu smazat účet? Zmizí e-mail, škola, třída i testy, které jsi přidal(a).")) return;
+              if (!confirm("Opravdu smazat účet? Zmizí škola, třída, passkeys i testy, které jsi přidal(a).")) return;
               await api.deleteAccount().catch(onError);
               onLogout();
             }}

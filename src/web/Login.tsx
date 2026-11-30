@@ -1,19 +1,21 @@
-import { useEffect, useRef, useState, type FormEvent } from "react";
-import { api, cache, Unauthorized } from "./api";
+import { useEffect, useRef, useState } from "react";
+import { browserSupportsWebAuthn, startAuthentication } from "@simplewebauthn/browser";
+import { api, cache } from "./api";
 
 const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+/**
+ * The first screen. No e-mail, no password, no school login: "Začít" makes an anonymous account on this device and
+ * the school picker follows. A student who already has the app elsewhere signs in with the passkey made there.
+ */
 export function Login({ onDone }: { onDone: (origin: { x: number; y: number }) => void }) {
-  const [email, setEmail] = useState(() => cache.get<string>("lastEmail") ?? "");
-  const [code, setCode] = useState("");
-  const [step, setStep] = useState<"email" | "code">("email");
-  const [state, setState] = useState<"idle" | "busy" | "done">("idle");
+  const [state, setState] = useState<"idle" | "start" | "passkey" | "done">("idle");
   const [error, setError] = useState<string | null>(null);
-  const [devCode, setDevCode] = useState<string | null>(null);
   // Bumped on every failed try, so the shake replays even when the message stays the same.
   const [shake, setShake] = useState(0);
-  const button = useRef<HTMLButtonElement>(null);
-  const codeInput = useRef<HTMLInputElement>(null);
+  const startButton = useRef<HTMLButtonElement>(null);
+  const passkeyButton = useRef<HTMLButtonElement>(null);
+  const canPasskey = browserSupportsWebAuthn();
 
   const fail = (msg: string) => {
     setState("idle");
@@ -21,46 +23,42 @@ export function Login({ onDone }: { onDone: (origin: { x: number; y: number }) =
     setError(msg);
   };
 
-  async function sendCode(e?: FormEvent) {
-    e?.preventDefault();
-    if (state !== "idle" || !email) return;
-    setState("busy");
+  const finish = (button: HTMLButtonElement | null) => {
+    setState("done");
+    const r = button!.getBoundingClientRect();
+    setTimeout(() => onDone({ x: r.left + r.width / 2, y: r.top + r.height / 2 }), reduced() ? 0 : 320);
+  };
+
+  async function start() {
+    if (state !== "idle") return;
+    setState("start");
     setError(null);
     try {
-      const r = await api.authStart(email.trim());
-      cache.set("lastEmail", email.trim());
-      setDevCode(r.dev ?? null);
-      setStep("code");
-      setState("idle");
-      setTimeout(() => codeInput.current?.focus(), 50);
+      await api.authAnon();
+      finish(startButton.current);
     } catch (err) {
-      const m = (err as Error).message;
-      fail(
-        m === "bad_email"
-          ? "Tohle nevypadá jako e-mail."
-          : m === "too_soon" || m === "rate_limited"
-            ? "Kód už jsme poslali. Další půjde za chvilku."
-            : m === "mail_failed"
-              ? "E-mail se nepodařilo odeslat. Zkus to za chvíli."
-              : "Server teď neodpovídá. Zkus to za chvíli.",
-      );
+      fail((err as Error).message === "rate_limited" ? "Moc pokusů najednou. Zkus to za minutku." : "Server teď neodpovídá. Zkus to za chvíli.");
     }
   }
 
-  async function verify(e: FormEvent) {
-    e.preventDefault();
-    if (state !== "idle" || code.length !== 6) return;
-    setState("busy");
+  async function passkey() {
+    if (state !== "idle") return;
+    setState("passkey");
     setError(null);
     try {
-      await api.authVerify(email.trim(), code);
-      setState("done");
-      const r = button.current!.getBoundingClientRect();
-      setTimeout(() => onDone({ x: r.left + r.width / 2, y: r.top + r.height / 2 }), reduced() ? 0 : 320);
+      const optionsJSON = await api.passkeyLoginOptions();
+      const response = await startAuthentication({ optionsJSON });
+      await api.passkeyLogin(response);
+      finish(passkeyButton.current);
     } catch (err) {
-      const m = (err as Error).message;
-      setCode("");
-      fail(m === "code_expired" ? "Kód vypršel nebo už neplatí. Pošli si nový." : "Kód nesedí. Zkontroluj ho v e-mailu.");
+      const e = err as Error;
+      // Closing the phone's dialog is not an error worth a red message.
+      if (e.name === "NotAllowedError" || e.name === "AbortError") return setState("idle");
+      fail(
+        e.message === "passkey_failed"
+          ? "Tenhle passkey neznáme. Možná patří ke smazanému účtu."
+          : "Přihlášení passkeyem se nepovedlo. Zkus to znovu.",
+      );
     }
   }
 
@@ -80,108 +78,39 @@ export function Login({ onDone }: { onDone: (origin: { x: number; y: number }) =
           </span>
           <span className="lw-sis">Študent</span>
         </h1>
-        <p className="login-sub">
-          {step === "email"
-            ? "Rozvrh, obědy, volné učebny a cesty po Hradci. Pro všechny školy v Hradci Králové."
-            : `Poslali jsme ti 6místný kód na ${email.trim()}.`}
-        </p>
-        {step === "email" ? (
-          <form onSubmit={sendCode} className="login-form" key={`e${shake}`} data-shake={shake > 0}>
-            <label className="field">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <rect x="3.5" y="5.5" width="17" height="13" rx="2.5" />
-                <path d="M4 7l8 6 8-6" />
-              </svg>
-              <input
-                type="email"
-                inputMode="email"
-                autoComplete="email"
-                placeholder="E-mail"
-                aria-label="E-mail"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                required
-                aria-describedby="email-hint"
-              />
-            </label>
-            <p className="field-hint" id="email-hint">
-              Jakýkoli tvůj e-mail, nemusí být školní. Žádné heslo: pokaždé ti přijde kód.
+        <p className="login-sub">Rozvrh, obědy, volné učebny a cesty po Hradci. Pro všechny školy v Hradci Králové.</p>
+        <div className="login-form" key={shake} data-shake={shake > 0}>
+          <button ref={startButton} className={`primary login-button ${state === "start" ? "busy" : state === "done" ? "done" : "idle"}`} onClick={start} disabled={state === "passkey"}>
+            <span className="lb-label">Začít</span>
+            <span className="lb-spinner" aria-hidden="true" />
+            <svg className="lb-tick" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 12.5l4.5 4.5L19 7.5" />
+            </svg>
+            <span className="sr-only" aria-live="polite">
+              {state === "start" ? "Zakládám" : ""}
+            </span>
+          </button>
+          <p className="field-hint">Bez e-mailu a bez hesla. Vybereš si školu a třídu a hned to jede.</p>
+          {canPasskey && (
+            <button ref={passkeyButton} type="button" className="sheet-later" onClick={passkey} disabled={state !== "idle"}>
+              {state === "passkey" ? "Čekám na passkey…" : "Už mám OpenŠtudent na jiném zařízení"}
+            </button>
+          )}
+          {error && (
+            <p className="error" role="alert">
+              {error}
             </p>
-            {error && (
-              <p className="error" role="alert">
-                {error}
-              </p>
-            )}
-            <button ref={button} className={`primary login-button ${state}`} disabled={state === "idle" && !email}>
-              <span className="lb-label">Poslat kód</span>
-              <span className="lb-spinner" aria-hidden="true" />
-              <span className="sr-only" aria-live="polite">
-                {state === "busy" ? "Posílám kód" : ""}
-              </span>
-            </button>
-          </form>
-        ) : (
-          <form onSubmit={verify} className="login-form" key={`c${shake}`} data-shake={shake > 0}>
-            <label className="field">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <rect x="4.5" y="10.5" width="15" height="10" rx="2.5" />
-                <path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" />
-              </svg>
-              <input
-                ref={codeInput}
-                inputMode="numeric"
-                autoComplete="one-time-code"
-                pattern="[0-9]*"
-                maxLength={6}
-                placeholder="Kód z e-mailu"
-                aria-label="Kód z e-mailu"
-                className="code-input"
-                value={code}
-                onChange={(e) => setCode(e.target.value.replace(/\D/g, "").slice(0, 6))}
-                required
-              />
-            </label>
-            {devCode && (
-              <p className="field-hint">
-                Vývojový režim (e-maily se neposílají): kód je <b>{devCode}</b>
-              </p>
-            )}
-            {error && (
-              <p className="error" role="alert">
-                {error}
-              </p>
-            )}
-            <button ref={button} className={`primary login-button ${state}`} disabled={state === "idle" && code.length !== 6}>
-              <span className="lb-label">Přihlásit se</span>
-              <span className="lb-spinner" aria-hidden="true" />
-              <svg className="lb-tick" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M5 12.5l4.5 4.5L19 7.5" />
-              </svg>
-              <span className="sr-only" aria-live="polite">
-                {state === "busy" ? "Přihlašuji" : state === "done" ? "Přihlášeno" : ""}
-              </span>
-            </button>
-            <button
-              type="button"
-              className="sheet-later"
-              onClick={() => {
-                setStep("email");
-                setCode("");
-                setError(null);
-              }}
-            >
-              Jiný e-mail nebo poslat znovu
-            </button>
-          </form>
-        )}
+          )}
+        </div>
         <p className="fineprint">
-          E-mail slouží jen k přihlášení. Rozvrhy bereme z veřejných rozvrhů škol. Neoficiální aplikace, není spojená se
-          žádnou školou.
+          Rozvrhy bereme z veřejných rozvrhů škol. Účet je jen v tomhle zařízení; v Nastavení si přidáš passkey a otevřeš
+          ho i jinde. Neoficiální aplikace, není spojená se žádnou školou.
         </p>
       </div>
     </main>
   );
 }
+
 
 /**
  * After signing in: an ember circle grows out of the button over the login, the app mounts underneath while it

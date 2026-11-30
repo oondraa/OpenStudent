@@ -49,7 +49,7 @@ export interface SchoolInfo {
   lat: number | null;
   lon: number | null;
   logo: string | null;
-  canteen: { id: string; strava: string | null; name: string } | null;
+  canteen: Canteen | null;
   walk: Record<string, number>;
   /** false = the school doesn't publish its timetable, the app can't show it. */
   supported: boolean;
@@ -57,3 +57,16 @@ export interface SchoolInfo {
   periods?: [string, string][];
   fetched?: string;
 }
+
+export interface Canteen {
+  id: string;
+  strava: string | null;
+  name: string;
+}
+
+/** Where a student eats lunch (asked in the app): the school's canteen, Jídelna Hradecká, elsewhere, or not at all. */
+export type LunchPlace = "school" | "hradecka" | "other" | "none";
+export const LUNCH_PLACES: readonly LunchPlace[] = ["school", "hradecka", "other", "none"];
+
+/** Jídelna Hradecká (Hradecká 1219): the regional canteen many high schools send their students to. */
+export const HRADECKA: Canteen = { id: "jidelna-hradecka", strava: "0288", name: "Jídelna Hradecká" };

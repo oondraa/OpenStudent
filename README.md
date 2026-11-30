@@ -2,8 +2,8 @@
 
 **Školní appka pro všechny školy v Hradci Králové.** Rozvrh tvojí třídy se suplováním, obědy a vytížení menzy,
 volné učebny, kdo kdy končí, testy sdílené se třídou a SideQuesty po Hradci. Stejný princip jako
-[OpenSISAKHK](https://github.com/oondraa/OpenSISAKHK) pro Kybernu, jen pro celé město: místo školního přihlášení se
-zaregistruješ libovolným e-mailem a vybereš si školu a třídu.
+[OpenSISAKHK](https://github.com/oondraa/OpenSISAKHK) pro Kybernu, jen pro celé město: místo školního přihlášení
+klepneš na „Začít“ a vybereš si školu a třídu.
 
 > Ve vývoji. Neoficiální projekt, není spojený s žádnou školou.
 
@@ -11,8 +11,10 @@ zaregistruješ libovolným e-mailem a vybereš si školu a třídu.
 
 - **Data jsou veřejná.** Rozvrhy bereme jen z toho, co školy samy zveřejňují bez přihlášení (veřejný rozvrh
   Bakalářů, EduPage, KybernaIS). Jídelníčky z veřejných jídelníčků Strava.cz. Seznam škol z rejstříku MŠMT.
-- **Přihlášení e-mailem.** Žádné heslo: na e-mail přijde 6místný kód. Server si pamatuje jen e-mail, školu, třídu
-  a případně tvoje skupiny.
+- **Bez e-mailu a bez hesla.** Účet je anonymní a žije v cookie v zařízení. Na další zařízení ho přeneseš passkeyem
+  (otisk prstu, obličej, PIN telefonu). Server si pamatuje jen školu, třídu a případně tvoje skupiny.
+- **Veřejné API pro jiné appky:** `GET /api/public/timetable/<škola>/<třída>?week=YYYY-MM-DD&groups=A,B` (rozvrh
+  libovolné třídy, CORS `*`), `GET /api/schools`, `GET /api/ends`, `GET /api/menza/<id>.json`.
 - **Pipeline** (`pipeline/`, Python) jednou za noc stáhne rozvrhy všech škol, spočítá odhad vytížení jídelen a
   nahraje data do Workeru.
 - **Appka** (`src/`, Cloudflare Worker + React PWA) z nich ukáže rozvrh tvé třídy a pošle notifikaci, když škola

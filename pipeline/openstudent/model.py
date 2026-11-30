@@ -104,7 +104,8 @@ def forecast(schools, timetables, places, weekday, params=PARAMS):
             srep["students"] += size
             grade = _grade(cname)
             zs = lv == "ZŠ"
-            lunch_share = p["lunch_share"][lv]
+            # odpovědi z appky („Chodíš na obědy?“), když jich škola má dost; jinak odhad podle stupně
+            lunch_share = s.get("lunch_share", p["lunch_share"][lv])
             to_eat = size * lunch_share  # kolik z třídy ještě potřebuje oběd
 
             for gs, ge, free in _gaps(busy, first, last, p["min_gap"]):
