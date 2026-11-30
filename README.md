@@ -29,6 +29,11 @@ npx wrangler d1 migrations apply openstudent --local
 npm run dev
 
 cd pipeline && python -m openstudent run    # katalog → rozvrhy → menza → export pro appku
+python scripts/build_site.py                 # web: stránky škol, loga, sitemap, robots, llms.txt
+npx tsx scripts/icons.ts                     # ikony appky a webu (zelené Š)
 ```
+
+Web (`site/`, GitHub Pages) má pro každou školu stránku `skola/<id>/` s rozvrhem libovolné třídy načítaným živě
+z veřejného API (`skola/zs-snp/#9.C`). Náhledový obrázek `site/og.png` se kreslí ze `scripts/og.html` headless Chromem.
 
 Podrobnosti o pipeline jsou v [pipeline/README.md](pipeline/README.md).

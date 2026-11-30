@@ -81,7 +81,7 @@ export function TripMap({ origin, school, target, stations, there, back, onPick,
     draw(there, false);
     const dot = (p: Point, color: string, label: string, r = 8) =>
       L.circleMarker([p.lat, p.lon], { radius: r, weight: 3, color: "#fff", fillColor: color, fillOpacity: 1 }).bindTooltip(label).addTo(l.marks);
-    dot(school, "#ff5a1f", "Škola", 7);
+    dot(school, "#00a36c", "Škola", 7);
     if (origin && (origin.lat !== school.lat || origin.lon !== school.lon)) dot(origin, "#0a84ff", "Start");
     if (target) dot(target, "#ff375f", target.name, 9);
   }, [origin, school, target, there, back]);

@@ -1,8 +1,8 @@
 /* ---------- Tokens ---------- */
 :root {
-  /* Brand: Ember #FF5A1F, Ember dark #D9440F, Ink #0E0E10, Paper #F6F3EE */
-  --ember: #ff5a1f;
-  --ember-dark: #d9440f;
+  /* Brand: Ember #00a36c, Ember dark #008a5b, Ink #0E0E10, Paper #F6F3EE */
+  --ember: #00a36c;
+  --ember-dark: #008a5b;
   --bg: #f6f3ee;
   --surface: #ffffff;
   --surface-2: #efebe4;
@@ -11,9 +11,9 @@
   --text-3: rgba(14, 14, 16, 0.3);
   --separator: rgba(14, 14, 16, 0.12);
   --fill: rgba(14, 14, 16, 0.06);
-  --accent: #ff5a1f;
-  --accent-text: #d9440f;
-  --accent-fill: rgba(255, 90, 31, 0.13);
+  --accent: #00a36c;
+  --accent-text: #008a5b;
+  --accent-fill: rgba(0, 163, 108, 0.13);
   --shimmer: rgba(255, 255, 255, 0.75);
   --on-accent: #ffffff;
   --danger: #ff3b30;
@@ -41,7 +41,7 @@
   --glass-shadow: 0 10px 30px rgba(14, 14, 16, 0.07), 0 1px 3px rgba(14, 14, 16, 0.05);
   --glass-glow: rgba(255, 255, 255, 0.7);
   /* Warm light behind the glass, so it has something to bend. Static: no drifting backgrounds. */
-  --ambient-1: rgba(255, 90, 31, 0.2);
+  --ambient-1: rgba(0, 163, 108, 0.2);
   --ambient-2: rgba(255, 149, 0, 0.16);
   color-scheme: light;
 }
@@ -56,9 +56,9 @@
     --text-3: rgba(246, 243, 238, 0.3);
     --separator: rgba(246, 243, 238, 0.12);
     --fill: rgba(246, 243, 238, 0.08);
-    --accent: #ff5a1f;
-  --accent-text: #ff7a47;
-    --accent-fill: rgba(255, 90, 31, 0.18);
+    --accent: #00a36c;
+  --accent-text: #3ecf8e;
+    --accent-fill: rgba(0, 163, 108, 0.18);
   --shimmer: rgba(246, 243, 238, 0.06);
     --chrome: rgba(14, 14, 16, 0.76);
     --chrome-edge: rgba(246, 243, 238, 0.1);
@@ -76,7 +76,7 @@
     --glass-shade: rgba(0, 0, 0, 0.3);
     --glass-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
     --glass-glow: rgba(255, 255, 255, 0.13);
-    --ambient-1: rgba(255, 90, 31, 0.22);
+    --ambient-1: rgba(0, 163, 108, 0.22);
     --ambient-2: rgba(255, 159, 10, 0.13);
     color-scheme: dark;
   }
@@ -90,9 +90,9 @@
   --text-3: rgba(246, 243, 238, 0.3);
   --separator: rgba(246, 243, 238, 0.12);
   --fill: rgba(246, 243, 238, 0.08);
-  --accent: #ff5a1f;
-  --accent-text: #ff7a47;
-  --accent-fill: rgba(255, 90, 31, 0.18);
+  --accent: #00a36c;
+  --accent-text: #3ecf8e;
+  --accent-fill: rgba(0, 163, 108, 0.18);
   --shimmer: rgba(246, 243, 238, 0.06);
   --chrome: rgba(14, 14, 16, 0.76);
   --chrome-edge: rgba(246, 243, 238, 0.1);
@@ -110,7 +110,7 @@
   --glass-shade: rgba(0, 0, 0, 0.3);
   --glass-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
   --glass-glow: rgba(255, 255, 255, 0.13);
-  --ambient-1: rgba(255, 90, 31, 0.22);
+  --ambient-1: rgba(0, 163, 108, 0.22);
   --ambient-2: rgba(255, 159, 10, 0.13);
   color-scheme: dark;
 }
@@ -260,7 +260,7 @@ p { margin: 0; }
     radial-gradient(120% 130% at 100% 0%, rgba(255, 255, 255, 0.2), transparent 55%),
     linear-gradient(135deg, var(--ember), var(--ember-dark));
   /* Tinted glass: the same rim and touch light as the others, over its own solid colour. */
-  box-shadow: 0 12px 32px rgba(255, 90, 31, 0.3), inset 0 1px 1px rgba(255, 255, 255, 0.35), inset 0 -1px 2px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 12px 32px rgba(0, 163, 108, 0.3), inset 0 1px 1px rgba(255, 255, 255, 0.35), inset 0 -1px 2px rgba(0, 0, 0, 0.12);
   --glass-rim: rgba(255, 255, 255, 0.7);
   --glass-rim-2: rgba(255, 255, 255, 0.25);
   --glass-glow: rgba(255, 255, 255, 0.28);
@@ -339,7 +339,7 @@ p { margin: 0; }
 .day .day-name, .day .day-num { transition: color 220ms ease; }
 .day-thumb {
   position: absolute; top: 0; bottom: 0; left: 0; width: calc((100% - 16px) / 5);
-  border-radius: 14px; background: var(--accent); box-shadow: 0 6px 16px rgba(255, 90, 31, 0.28);
+  border-radius: 14px; background: var(--accent); box-shadow: 0 6px 16px rgba(0, 163, 108, 0.28);
   transform: translateX(calc(var(--i) * (100% + 4px)));
   transition: transform 280ms var(--ease-spring), background-color 220ms ease, box-shadow 220ms ease;
 }
@@ -371,7 +371,7 @@ p { margin: 0; }
 .now-card {
   padding: 16px 18px; border-radius: 20px; color: var(--on-accent);
   background: linear-gradient(135deg, var(--ember), var(--ember-dark));
-  box-shadow: 0 8px 24px rgba(255, 90, 31, 0.28);
+  box-shadow: 0 8px 24px rgba(0, 163, 108, 0.28);
 }
 .now-card .eyebrow { color: rgba(255, 255, 255, 0.82); }
 .now-main { display: flex; justify-content: space-between; align-items: baseline; margin-top: 2px; }
@@ -1153,13 +1153,13 @@ a.row { color: inherit; text-decoration: none; }
    ====================================================================================================== */
 :root[data-ui="new"] {
   --wall:
-    radial-gradient(60% 40% at 10% 8%, rgb(214, 160, 92) 0%, rgba(214, 160, 92, 0) 100%),
-    radial-gradient(55% 35% at 95% 30%, rgb(120, 86, 64) 0%, rgba(120, 86, 64, 0) 100%),
-    radial-gradient(70% 40% at 20% 62%, rgb(196, 176, 158) 0%, rgba(196, 176, 158, 0) 100%),
-    radial-gradient(60% 40% at 90% 85%, rgb(96, 110, 140) 0%, rgba(96, 110, 140, 0) 100%),
-    radial-gradient(60% 35% at 5% 98%, rgb(52, 44, 66) 0%, rgba(52, 44, 66, 0) 100%),
-    linear-gradient(165deg, rgb(168, 128, 92), rgb(206, 196, 184) 50%, rgb(120, 118, 138));
-  --bg: #c4ab92;
+    radial-gradient(60% 40% at 10% 8%, rgb(108, 196, 140) 0%, rgba(108, 196, 140, 0) 100%),
+    radial-gradient(55% 35% at 95% 30%, rgb(52, 112, 82) 0%, rgba(52, 112, 82, 0) 100%),
+    radial-gradient(70% 40% at 20% 62%, rgb(176, 204, 184) 0%, rgba(176, 204, 184, 0) 100%),
+    radial-gradient(60% 40% at 90% 85%, rgb(86, 120, 136) 0%, rgba(86, 120, 136, 0) 100%),
+    radial-gradient(60% 35% at 5% 98%, rgb(30, 52, 44) 0%, rgba(30, 52, 44, 0) 100%),
+    linear-gradient(165deg, rgb(92, 156, 116), rgb(198, 214, 202) 50%, rgb(96, 122, 130));
+  --bg: #9cc0a8;
   --surface: rgba(255, 255, 255, 0.55);
   --surface-2: rgba(255, 255, 255, 0.4);
   --sheet: rgba(255, 255, 255, 0.82);
@@ -1168,9 +1168,9 @@ a.row { color: inherit; text-decoration: none; }
   --text-3: rgba(60, 60, 67, 0.3);
   --separator: rgba(60, 60, 67, 0.18);
   --fill: rgba(118, 118, 128, 0.14);
-  --accent: #0088ff;
-  --accent-text: #0071e3;
-  --accent-fill: rgba(0, 136, 255, 0.14);
+  --accent: #00a36c;
+  --accent-text: #008a5b;
+  --accent-fill: rgba(0, 163, 108, 0.14);
   --chrome: rgba(255, 255, 255, 0.55);
   --chrome-edge: transparent;
   --ring: 1.25px 0 0 -0.75px rgb(219, 219, 219), -1.25px 0 0 -0.75px rgb(219, 219, 219), 0 0 0 0.5px rgba(219, 219, 219, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 8px 32px rgba(0, 0, 0, 0.1);
@@ -1183,8 +1183,8 @@ a.row { color: inherit; text-decoration: none; }
 }
 @media (prefers-color-scheme: dark) {
   :root[data-ui="new"]:not([data-theme="light"]) {
-    --wall: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), radial-gradient(60% 40% at 10% 8%, rgb(214, 160, 92) 0%, rgba(214, 160, 92, 0) 100%), radial-gradient(55% 35% at 95% 30%, rgb(120, 86, 64) 0%, rgba(120, 86, 64, 0) 100%), radial-gradient(70% 40% at 20% 62%, rgb(196, 176, 158) 0%, rgba(196, 176, 158, 0) 100%), radial-gradient(60% 40% at 90% 85%, rgb(96, 110, 140) 0%, rgba(96, 110, 140, 0) 100%), radial-gradient(60% 35% at 5% 98%, rgb(52, 44, 66) 0%, rgba(52, 44, 66, 0) 100%), linear-gradient(165deg, rgb(168, 128, 92), rgb(206, 196, 184) 50%, rgb(120, 118, 138));
-    --bg: #2a2522;
+    --wall: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), radial-gradient(60% 40% at 10% 8%, rgb(108, 196, 140) 0%, rgba(108, 196, 140, 0) 100%), radial-gradient(55% 35% at 95% 30%, rgb(52, 112, 82) 0%, rgba(52, 112, 82, 0) 100%), radial-gradient(70% 40% at 20% 62%, rgb(176, 204, 184) 0%, rgba(176, 204, 184, 0) 100%), radial-gradient(60% 40% at 90% 85%, rgb(86, 120, 136) 0%, rgba(86, 120, 136, 0) 100%), radial-gradient(60% 35% at 5% 98%, rgb(30, 52, 44) 0%, rgba(30, 52, 44, 0) 100%), linear-gradient(165deg, rgb(92, 156, 116), rgb(198, 214, 202) 50%, rgb(96, 122, 130));
+    --bg: #1c2621;
     --surface: rgba(26, 26, 26, 0.5);
     --surface-2: rgba(26, 26, 26, 0.4);
     --sheet: rgba(26, 26, 26, 0.85);
@@ -1193,9 +1193,9 @@ a.row { color: inherit; text-decoration: none; }
     --text-3: rgba(235, 235, 245, 0.3);
     --separator: rgba(84, 84, 88, 0.65);
     --fill: rgba(118, 118, 128, 0.28);
-    --accent: #0091ff;
-    --accent-text: #3aa5ff;
-    --accent-fill: rgba(0, 145, 255, 0.2);
+    --accent: #19b87e;
+    --accent-text: #3ecf8e;
+    --accent-fill: rgba(25, 184, 126, 0.2);
     --chrome: rgba(26, 26, 26, 0.5);
     --ring: 1.25px 0 0 -0.75px rgba(166, 166, 166, 0.6), -1.25px 0 0 -0.75px rgba(166, 166, 166, 0.6), 0 0 0 0.5px rgba(166, 166, 166, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 8px 32px rgba(0, 0, 0, 0.3);
     --ring-bar: 1.25px 0 0 -0.75px rgb(166, 166, 166), -1.25px 0 0 -0.75px rgb(166, 166, 166), 0 0 0 0.5px rgba(166, 166, 166, 0.7), 0 8px 48px rgba(0, 0, 0, 0.45);
@@ -1203,8 +1203,8 @@ a.row { color: inherit; text-decoration: none; }
   }
 }
 :root[data-ui="new"][data-theme="dark"] {
-  --wall: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), radial-gradient(60% 40% at 10% 8%, rgb(214, 160, 92) 0%, rgba(214, 160, 92, 0) 100%), radial-gradient(55% 35% at 95% 30%, rgb(120, 86, 64) 0%, rgba(120, 86, 64, 0) 100%), radial-gradient(70% 40% at 20% 62%, rgb(196, 176, 158) 0%, rgba(196, 176, 158, 0) 100%), radial-gradient(60% 40% at 90% 85%, rgb(96, 110, 140) 0%, rgba(96, 110, 140, 0) 100%), radial-gradient(60% 35% at 5% 98%, rgb(52, 44, 66) 0%, rgba(52, 44, 66, 0) 100%), linear-gradient(165deg, rgb(168, 128, 92), rgb(206, 196, 184) 50%, rgb(120, 118, 138));
-  --bg: #2a2522;
+  --wall: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), radial-gradient(60% 40% at 10% 8%, rgb(108, 196, 140) 0%, rgba(108, 196, 140, 0) 100%), radial-gradient(55% 35% at 95% 30%, rgb(52, 112, 82) 0%, rgba(52, 112, 82, 0) 100%), radial-gradient(70% 40% at 20% 62%, rgb(176, 204, 184) 0%, rgba(176, 204, 184, 0) 100%), radial-gradient(60% 40% at 90% 85%, rgb(86, 120, 136) 0%, rgba(86, 120, 136, 0) 100%), radial-gradient(60% 35% at 5% 98%, rgb(30, 52, 44) 0%, rgba(30, 52, 44, 0) 100%), linear-gradient(165deg, rgb(92, 156, 116), rgb(198, 214, 202) 50%, rgb(96, 122, 130));
+  --bg: #1c2621;
   --surface: rgba(26, 26, 26, 0.5);
   --surface-2: rgba(26, 26, 26, 0.4);
   --sheet: rgba(26, 26, 26, 0.85);
@@ -1213,9 +1213,9 @@ a.row { color: inherit; text-decoration: none; }
   --text-3: rgba(235, 235, 245, 0.3);
   --separator: rgba(84, 84, 88, 0.65);
   --fill: rgba(118, 118, 128, 0.28);
-  --accent: #0091ff;
-  --accent-text: #3aa5ff;
-  --accent-fill: rgba(0, 145, 255, 0.2);
+  --accent: #19b87e;
+  --accent-text: #3ecf8e;
+  --accent-fill: rgba(25, 184, 126, 0.2);
   --chrome: rgba(26, 26, 26, 0.5);
   --ring: 1.25px 0 0 -0.75px rgba(166, 166, 166, 0.6), -1.25px 0 0 -0.75px rgba(166, 166, 166, 0.6), 0 0 0 0.5px rgba(166, 166, 166, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 8px 32px rgba(0, 0, 0, 0.3);
   --ring-bar: 1.25px 0 0 -0.75px rgb(166, 166, 166), -1.25px 0 0 -0.75px rgb(166, 166, 166), 0 0 0 0.5px rgba(166, 166, 166, 0.7), 0 8px 48px rgba(0, 0, 0, 0.45);

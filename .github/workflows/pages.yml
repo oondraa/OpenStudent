@@ -49,10 +49,16 @@ jobs:
       # The key isn't a secret: the engines check it against site/175fe31f7bf791978d2665d614500717.txt. A failed ping never fails the deploy.
       - name: Ping IndexNow
         continue-on-error: true
+        # Every URL of the sitemap (home + one page per school), so new school pages get crawled right away.
         run: |
-          curl -fsS -X POST https://api.indexnow.org/indexnow -H "content-type: application/json; charset=utf-8" -d '{
-            "host": "oondraa.github.io",
-            "key": "175fe31f7bf791978d2665d614500717",
-            "keyLocation": "https://oondraa.github.io/OpenStudent/175fe31f7bf791978d2665d614500717.txt",
-            "urlList": ["https://oondraa.github.io/OpenStudent/"]
-          }' -w "IndexNow: %{http_code}\n"
+          python3 - <<'EOF' > indexnow.json
+          import json, re
+          urls = re.findall(r"<loc>([^<]+)</loc>", open("site/sitemap.xml", encoding="utf-8").read())
+          print(json.dumps({
+              "host": "oondraa.github.io",
+              "key": "175fe31f7bf791978d2665d614500717",
+              "keyLocation": "https://oondraa.github.io/OpenStudent/175fe31f7bf791978d2665d614500717.txt",
+              "urlList": urls,
+          }))
+          EOF
+          curl -fsS -X POST https://api.indexnow.org/indexnow -H "content-type: application/json; charset=utf-8" --data @indexnow.json -w "IndexNow: %{http_code}\n"

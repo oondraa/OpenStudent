@@ -24,7 +24,7 @@ export function applyTheme(theme: Theme) {
   else root.setAttribute("data-theme", theme);
   const dark = theme === "dark" || (theme === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
   root.classList.toggle("sp-light", !dark); // splash colours (index.html), e.g. when an update shows it again
-  const bar = savedUi() === "new" ? (dark ? "#2a2522" : "#b38a64") : dark ? "#0e0e10" : "#f6f3ee";
+  const bar = savedUi() === "new" ? (dark ? "#1c2621" : "#5c9c74") : dark ? "#0e0e10" : "#f6f3ee";
   document.querySelector('meta[name="theme-color"]:not([media])')?.setAttribute("content", bar);
   applyIcon();
 }

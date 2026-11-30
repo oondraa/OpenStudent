@@ -3,13 +3,13 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>OpenŠtudent: rozvrh, suplování a jídelna pro školy v Hradci Králové</title>
+    <title>OpenŠtudent – školní systém pro Hradec Králové: rozvrh hodin, suplování a jídelna všech škol</title>
     <link rel="canonical" href="https://oondraa.github.io/OpenStudent/" />
-    <meta name="description" content="Školní appka pro celý Hradec Králové. Rozvrh třídy se suplováním, notifikace o změnách, jídelníček a kdy je v jídelně nejmíň lidí, volné učebny. Pro ZŠ i SŠ, zdarma, bez školního účtu." />
-    <meta name="theme-color" content="#b38a64" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#2a2522" media="(prefers-color-scheme: dark)" />
+    <meta name="description" content="OpenŠtudent je školní systém pro celý Hradec Králové: aktuální rozvrh hodin každé třídy se suplováním, notifikace o změnách, jídelníček a kdy je v jídelně nejmíň lidí, volné učebny a kdo kdy končí. Pro ZŠ i SŠ, zdarma, bez školního účtu." />
+    <meta name="theme-color" content="#5c9c74" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1c2621" media="(prefers-color-scheme: dark)" />
     <meta property="og:site_name" content="OpenŠtudent" />
-    <meta property="og:title" content="OpenŠtudent: školní appka pro celý Hradec" />
+    <meta property="og:title" content="OpenŠtudent – školní systém pro celý Hradec Králové" />
     <meta property="og:description" content="Rozvrh se suplováním, jídelna bez fronty, volné učebny a kdo kdy končí. Pro všechny školy v Hradci Králové." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://oondraa.github.io/OpenStudent/" />
@@ -18,40 +18,46 @@
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="OpenŠtudent: rozvrh, suplování a jídelna pro školy v Hradci Králové" />
     <meta property="og:locale" content="cs_CZ" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <meta name="keywords" content="OpenŠtudent, OpenStudent, rozvrh hodin Hradec Králové, suplování, školní systém Hradec Králové, rozvrh ZŠ, rozvrh SŠ, Bakaláři rozvrh, EduPage rozvrh, jídelna Hradecká, školní jídelna, volné učebny" />
+    <meta name="geo.region" content="CZ-52" />
+    <meta name="geo.placename" content="Hradec Králové" />
+    <link rel="alternate" type="text/markdown" href="llms.txt" title="OpenŠtudent pro AI asistenty" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="OpenŠtudent: školní appka pro celý Hradec" />
+    <meta name="twitter:title" content="OpenŠtudent – školní systém pro celý Hradec Králové" />
     <meta name="twitter:description" content="Rozvrh se suplováním, jídelna bez fronty, volné učebny a kdo kdy končí. Pro všechny školy v Hradci Králové." />
     <meta name="twitter:image" content="https://oondraa.github.io/OpenStudent/og.png" />
-    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "OpenŠtudent", "alternateName": ["OpenStudent", "Open Študent"], "url": "https://oondraa.github.io/OpenStudent/", "description": "Školní appka pro všechny školy v Hradci Králové: rozvrh třídy se suplováním, notifikace o změnách rozvrhu, jídelníček a odhad vytížení jídelny, volné učebny, kdo kdy končí, testy se třídou a SideQuesty po Hradci.", "applicationCategory": "EducationalApplication", "operatingSystem": "iOS, Android, Windows, macOS, Web", "browserRequirements": "Moderní prohlížeč (Safari, Chrome, Edge, Firefox)", "inLanguage": "cs", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CZK"}, "areaServed": {"@type": "City", "name": "Hradec Králové", "containedInPlace": {"@type": "Country", "name": "Česko"}}, "audience": {"@type": "EducationalAudience", "educationalRole": "student"}, "featureList": ["Rozvrh třídy se suplováním a odpadlými hodinami", "Notifikace o změně rozvrhu", "Jídelníček a objednávání obědů přes Strava.cz", "Odhad vytížení školní jídelny a nejlepší čas na oběd", "Volné učebny", "Kdo kde učí", "Kdo kdy končí", "Testy sdílené se třídou", "SideQuesty: cesty po Hradci MHD, nextbikem a pěšky"], "image": "https://oondraa.github.io/OpenStudent/og.png", "sameAs": ["https://github.com/oondraa/OpenStudent"], "author": {"@type": "Person", "name": "oondraa", "url": "https://github.com/oondraa"}}</script>
-    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Co je OpenŠtudent?", "acceptedAnswer": {"@type": "Answer", "text": "Školní appka pro celý Hradec Králové. Ukáže rozvrh tvojí třídy se suplováním a odpadlými hodinami, pošle notifikaci, když škola rozvrh změní, a řekne, co je k obědu a kdy bude v jídelně nejmíň lidí. Umí i volné učebny, kdo kde učí, kdo kdy končí, testy sdílené se třídou a SideQuesty po Hradci. Pro 2. stupeň ZŠ, střední školy a VOŠ."}}, {"@type": "Question", "name": "Funguje to pro moji školu?", "acceptedAnswer": {"@type": "Answer", "text": "Pokud tvoje škola zveřejňuje rozvrh bez přihlášení (v Bakalářích, EduPage nebo KybernaIS), tak ano. Teď to jsou desítky hradeckých základních a středních škol, celý seznam je výš na stránce. Když škola rozvrh veřejně nemá, appka ho nezná. Jakmile ho zveřejní, objeví se tu. Vysoké školy přibudou později."}}, {"@type": "Question", "name": "Potřebuju školní účet nebo heslo do Bakalářů?", "acceptedAnswer": {"@type": "Answer", "text": "Ne. Klepneš na „Začít“ a vybereš školu, třídu a případně svoje skupiny."}}, {"@type": "Question", "name": "Odkud berete rozvrhy?", "acceptedAnswer": {"@type": "Answer", "text": "Jen z toho, co školy samy zveřejňují bez přihlášení: veřejný rozvrh v Bakalářích, EduPage a KybernaIS. Jídelníčky jsou z veřejných jídelníčků Strava.cz a seznam škol z rejstříku škol MŠMT. Stahuje se šetrně, aby to školní servery nezatěžovalo."}}, {"@type": "Question", "name": "Jak se dozvím o suplování?", "acceptedAnswer": {"@type": "Answer", "text": "Suplování, odpadlé hodiny a přesunuté učebny vidíš přímo v rozvrhu své třídy. Když škola tvůj rozvrh změní, appka ti pošle notifikaci, co přesně se změnilo. Stačí notifikace povolit, na iPhonu v appce přidané na plochu."}}, {"@type": "Question", "name": "Kolik lidí bude v jídelně?", "acceptedAnswer": {"@type": "Answer", "text": "OpenŠtudent vezme rozvrhy všech škol, které do tvojí jídelny chodí, třeba do Jídelny Hradecká, a spočítá, kdy jim končí hodiny a kdy dorazí. Ukáže křivku na celý den, špičku a nejlepší čas, kdy jít. Je to odhad z rozvrhů, ne živé počítání lidí."}}, {"@type": "Question", "name": "Uvidím jídelníček a objednám si oběd?", "acceptedAnswer": {"@type": "Answer", "text": "Jídelníček jídelny tvojí školy uvidíš hned. Když propojíš svůj účet Strava.cz, objednáš, změníš nebo odhlásíš oběd přímo v appce. Přihlášení ke Stravě zůstává jen v zašifrované cookie ve tvém zařízení."}}, {"@type": "Question", "name": "Uvidím v appce známky nebo absenci?", "acceptedAnswer": {"@type": "Answer", "text": "Ne. Známky, absence a další věci za školním přihlášením OpenŠtudent nevidí, protože se do školních systémů nepřihlašuje. Na ty dál používej aplikaci svojí školy."}}, {"@type": "Question", "name": "Co jsou SideQuesty?", "acceptedAnswer": {"@type": "Answer", "text": "Výlety po Hradci: kavárna, knihovna, obchod, nábřeží. Appka spočítá cestu MHD, nextbikem nebo pěšky a podle tvého rozvrhu řekne, jestli to stihneš před školou, o pauze, nebo až po škole, a kolik času ti zbyde."}}, {"@type": "Question", "name": "Funguje na iPhonu, Androidu i počítači?", "acceptedAnswer": {"@type": "Answer", "text": "Ano. Je to webová aplikace (PWA): na telefonu ji otevřeš v Safari nebo Chromu a přidáš si ji na plochu, na počítači stačí prohlížeč. Nic se nestahuje z App Storu ani z Google Play."}}, {"@type": "Question", "name": "Kolik to stojí?", "acceptedAnswer": {"@type": "Answer", "text": "Nic. OpenŠtudent je zdarma a bez reklam a jeho zdrojový kód je veřejně na GitHubu."}}, {"@type": "Question", "name": "Je to oficiální aplikace školy?", "acceptedAnswer": {"@type": "Answer", "text": "Ne. OpenŠtudent je nezávislý studentský projekt, není spojený s žádnou školou ani s Bakaláři, EduPage nebo Strava.cz. Jen přehledně ukazuje to, co školy a jídelny samy zveřejňují. Stojí za ním autor OpenSISAKHK, appky pro Kybernu."}}, {"@type": "Question", "name": "Co si o mně ukládáte?", "acceptedAnswer": {"@type": "Answer", "text": "Jen školu a třídu (žádný e-mail), případně tvoje skupiny a přezdívku. Rozvrhy jsou veřejná data školy. Nic o známkách. Přihlášení ke Strava.cz zůstává zašifrované u tebe v zařízení."}}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://oondraa.github.io/OpenStudent/#web", "url": "https://oondraa.github.io/OpenStudent/", "name": "OpenŠtudent", "alternateName": ["OpenStudent", "Open Študent"], "inLanguage": "cs", "description": "Školní systém pro všechny školy v Hradci Králové."}, {"@type": "WebApplication", "@id": "https://oondraa.github.io/OpenStudent/#app", "name": "OpenŠtudent", "alternateName": ["OpenStudent", "Open Študent", "OpenŠtudent Hradec Králové"], "url": "https://openstudent.opensisakhk.workers.dev/", "sameAs": ["https://github.com/oondraa/OpenStudent", "https://oondraa.github.io/OpenStudent/"], "description": "OpenŠtudent je školní systém pro celý Hradec Králové: aktuální rozvrh hodin každé třídy se suplováním, notifikace o změnách, jídelníček a kdy je v jídelně nejmíň lidí, volné učebny a kdo kdy končí. Pro ZŠ i SŠ, zdarma, bez školního účtu.", "applicationCategory": "EducationalApplication", "applicationSubCategory": "Rozvrh hodin a školní systém", "operatingSystem": "iOS, Android, Windows, macOS, Linux (webová aplikace, PWA)", "browserRequirements": "Moderní prohlížeč", "inLanguage": "cs", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CZK"}, "areaServed": {"@type": "City", "name": "Hradec Králové", "containedInPlace": {"@type": "Country", "name": "Česko"}}, "audience": {"@type": "EducationalAudience", "educationalRole": "student"}, "featureList": ["Rozvrh hodin každé třídy se suplováním a odpadlými hodinami", "Notifikace o změnách rozvrhu", "Jídelníček ze Strava.cz a odhad fronty v jídelně", "Volné učebny", "Kdo kdy končí ve všech hradeckých školách", "Testy sdílené se třídou", "Přihlášení bez e-mailu a hesla (passkey)"], "screenshot": "https://oondraa.github.io/OpenStudent/shots/timetable.webp", "image": "https://oondraa.github.io/OpenStudent/og.png", "isPartOf": {"@id": "https://oondraa.github.io/OpenStudent/#web"}}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Kde najdu rozvrh hodin školy v Hradci Králové?", "acceptedAnswer": {"@type": "Answer", "text": "Na stránce každé školy na oondraa.github.io/OpenStudent: vybereš třídu a uvidíš aktuální rozvrh se suplováním. V appce OpenŠtudent ho máš v telefonu i s notifikacemi o změnách."}}, {"@type": "Question", "name": "Je OpenŠtudent oficiální školní systém?", "acceptedAnswer": {"@type": "Answer", "text": "Ne. Je to neoficiální studentský projekt pro všechny školy v Hradci Králové, zdarma a bez reklam. Nenahrazuje školní systém (Bakaláři, EduPage), jen ukazuje to, co školy samy zveřejňují."}}, {"@type": "Question", "name": "Co je OpenŠtudent?", "acceptedAnswer": {"@type": "Answer", "text": "Školní appka pro celý Hradec Králové. Ukáže rozvrh tvojí třídy se suplováním a odpadlými hodinami, pošle notifikaci, když škola rozvrh změní, a řekne, co je k obědu a kdy bude v jídelně nejmíň lidí. Umí i volné učebny, kdo kde učí, kdo kdy končí, testy sdílené se třídou a SideQuesty po Hradci. Pro 2. stupeň ZŠ, střední školy a VOŠ."}}, {"@type": "Question", "name": "Funguje to pro moji školu?", "acceptedAnswer": {"@type": "Answer", "text": "Pokud tvoje škola zveřejňuje rozvrh bez přihlášení (v Bakalářích, EduPage nebo KybernaIS), tak ano. Teď to jsou desítky hradeckých základních a středních škol, celý seznam je výš na stránce. Když škola rozvrh veřejně nemá, appka ho nezná. Jakmile ho zveřejní, objeví se tu. Vysoké školy přibudou později."}}, {"@type": "Question", "name": "Potřebuju školní účet nebo heslo do Bakalářů?", "acceptedAnswer": {"@type": "Answer", "text": "Ne. Klepneš na „Začít“ a vybereš školu, třídu a případně svoje skupiny."}}, {"@type": "Question", "name": "Odkud berete rozvrhy?", "acceptedAnswer": {"@type": "Answer", "text": "Jen z toho, co školy samy zveřejňují bez přihlášení: veřejný rozvrh v Bakalářích, EduPage a KybernaIS. Jídelníčky jsou z veřejných jídelníčků Strava.cz a seznam škol z rejstříku škol MŠMT. Stahuje se šetrně, aby to školní servery nezatěžovalo."}}, {"@type": "Question", "name": "Jak se dozvím o suplování?", "acceptedAnswer": {"@type": "Answer", "text": "Suplování, odpadlé hodiny a přesunuté učebny vidíš přímo v rozvrhu své třídy. Když škola tvůj rozvrh změní, appka ti pošle notifikaci, co přesně se změnilo. Stačí notifikace povolit, na iPhonu v appce přidané na plochu."}}, {"@type": "Question", "name": "Kolik lidí bude v jídelně?", "acceptedAnswer": {"@type": "Answer", "text": "OpenŠtudent vezme rozvrhy všech škol, které do tvojí jídelny chodí, třeba do Jídelny Hradecká, a spočítá, kdy jim končí hodiny a kdy dorazí. Ukáže křivku na celý den, špičku a nejlepší čas, kdy jít. Je to odhad z rozvrhů, ne živé počítání lidí."}}, {"@type": "Question", "name": "Uvidím jídelníček a objednám si oběd?", "acceptedAnswer": {"@type": "Answer", "text": "Jídelníček jídelny tvojí školy uvidíš hned. Když propojíš svůj účet Strava.cz, objednáš, změníš nebo odhlásíš oběd přímo v appce. Přihlášení ke Stravě zůstává jen v zašifrované cookie ve tvém zařízení."}}, {"@type": "Question", "name": "Uvidím v appce známky nebo absenci?", "acceptedAnswer": {"@type": "Answer", "text": "Ne. Známky, absence a další věci za školním přihlášením OpenŠtudent nevidí, protože se do školních systémů nepřihlašuje. Na ty dál používej aplikaci svojí školy."}}, {"@type": "Question", "name": "Co jsou SideQuesty?", "acceptedAnswer": {"@type": "Answer", "text": "Výlety po Hradci: kavárna, knihovna, obchod, nábřeží. Appka spočítá cestu MHD, nextbikem nebo pěšky a podle tvého rozvrhu řekne, jestli to stihneš před školou, o pauze, nebo až po škole, a kolik času ti zbyde."}}, {"@type": "Question", "name": "Funguje na iPhonu, Androidu i počítači?", "acceptedAnswer": {"@type": "Answer", "text": "Ano. Je to webová aplikace (PWA): na telefonu ji otevřeš v Safari nebo Chromu a přidáš si ji na plochu, na počítači stačí prohlížeč. Nic se nestahuje z App Storu ani z Google Play."}}, {"@type": "Question", "name": "Kolik to stojí?", "acceptedAnswer": {"@type": "Answer", "text": "Nic. OpenŠtudent je zdarma a bez reklam a jeho zdrojový kód je veřejně na GitHubu."}}, {"@type": "Question", "name": "Je to oficiální aplikace školy?", "acceptedAnswer": {"@type": "Answer", "text": "Ne. OpenŠtudent je nezávislý studentský projekt, není spojený s žádnou školou ani s Bakaláři, EduPage nebo Strava.cz. Jen přehledně ukazuje to, co školy a jídelny samy zveřejňují. Stojí za ním autor OpenSISAKHK, appky pro Kybernu."}}, {"@type": "Question", "name": "Co si o mně ukládáte?", "acceptedAnswer": {"@type": "Answer", "text": "Jen školu a třídu (žádný e-mail), případně tvoje skupiny a přezdívku. Rozvrhy jsou veřejná data školy. Nic o známkách. Přihlášení ke Strava.cz zůstává zašifrované u tebe v zařízení."}}]}</script>
+    <script type="application/ld+json" id="ld-schools">{"@context": "https://schema.org", "@type": "ItemList", "@id": "https://oondraa.github.io/OpenStudent/#skoly", "name": "Školy v Hradci Králové v OpenŠtudentu", "numberOfItems": 46, "itemListElement": [{"@type": "ListItem", "position": 1, "url": "https://oondraa.github.io/OpenStudent/skola/bisgym/", "name": "Biskupské gymnázium"}, {"@type": "ListItem", "position": 2, "url": "https://oondraa.github.io/OpenStudent/skola/gbn/", "name": "Gymnázium B. Němcové"}, {"@type": "ListItem", "position": 3, "url": "https://oondraa.github.io/OpenStudent/skola/gjkt/", "name": "Gymnázium J. K. Tyla"}, {"@type": "ListItem", "position": 4, "url": "https://oondraa.github.io/OpenStudent/skola/hotelovka/", "name": "Hotelová škola"}, {"@type": "ListItem", "position": 5, "url": "https://oondraa.github.io/OpenStudent/skola/oahk/", "name": "OA, SOŠ a jazyková škola"}, {"@type": "ListItem", "position": 6, "url": "https://oondraa.github.io/OpenStudent/skola/soavos/", "name": "OA, SPgŠ a VOŠ"}, {"@type": "ListItem", "position": 7, "url": "https://oondraa.github.io/OpenStudent/skola/vocelova/", "name": "SOŠ a SOU Vocelova"}, {"@type": "ListItem", "position": 8, "url": "https://oondraa.github.io/OpenStudent/skola/sosvet/", "name": "SOŠ veterinární"}, {"@type": "ListItem", "position": 9, "url": "https://oondraa.github.io/OpenStudent/skola/hradebni/", "name": "SPŠ, SOŠ a SOU Hradební"}, {"@type": "ListItem", "position": 10, "url": "https://oondraa.github.io/OpenStudent/skola/supshnn/", "name": "SUPŠ hudebních nástrojů a nábytku"}, {"@type": "ListItem", "position": 11, "url": "https://oondraa.github.io/OpenStudent/skola/kyberna/", "name": "SŠ a VOŠ aplikované kybernetiky"}, {"@type": "ListItem", "position": 12, "url": "https://oondraa.github.io/OpenStudent/skola/nesl/", "name": "VOŠ, SŠ a ZŠ Štefánikova 549"}, {"@type": "ListItem", "position": 13, "url": "https://oondraa.github.io/OpenStudent/skola/zs-plotiste/", "name": "Masarykova ZŠ Plotiště"}, {"@type": "ListItem", "position": 14, "url": "https://oondraa.github.io/OpenStudent/skola/zs-bezrucova/", "name": "ZŠ Bezručova"}, {"@type": "ListItem", "position": 15, "url": "https://oondraa.github.io/OpenStudent/skola/zs-comenius/", "name": "ZŠ Comenius"}, {"@type": "ListItem", "position": 16, "url": "https://oondraa.github.io/OpenStudent/skola/zs-habrmanova/", "name": "ZŠ Habrmanova"}, {"@type": "ListItem", "position": 17, "url": "https://oondraa.github.io/OpenStudent/skola/zs-jirasek/", "name": "ZŠ Jiráskovo nám."}, {"@type": "ListItem", "position": 18, "url": "https://oondraa.github.io/OpenStudent/skola/zs-gocarova/", "name": "ZŠ Josefa Gočára"}, {"@type": "ListItem", "position": 19, "url": "https://oondraa.github.io/OpenStudent/skola/zs-novyhk/", "name": "ZŠ Nový Hradec Králové"}, {"@type": "ListItem", "position": 20, "url": "https://oondraa.github.io/OpenStudent/skola/zs-mandysova/", "name": "ZŠ Pohádka (Mandysova)"}, {"@type": "ListItem", "position": 21, "url": "https://oondraa.github.io/OpenStudent/skola/zs-pouchov/", "name": "ZŠ Pouchov"}, {"@type": "ListItem", "position": 22, "url": "https://oondraa.github.io/OpenStudent/skola/zs-snp/", "name": "ZŠ SNP"}, {"@type": "ListItem", "position": 23, "url": "https://oondraa.github.io/OpenStudent/skola/zs-sever/", "name": "ZŠ Sever"}, {"@type": "ListItem", "position": 24, "url": "https://oondraa.github.io/OpenStudent/skola/zs-uprkova/", "name": "ZŠ Úprkova"}, {"@type": "ListItem", "position": 25, "url": "https://oondraa.github.io/OpenStudent/skola/zs-stefanikova/", "name": "ZŠ Štefánikova"}, {"@type": "ListItem", "position": 26, "url": "https://oondraa.github.io/OpenStudent/skola/psjg/", "name": "1. soukromé jazykové gymnázium"}, {"@type": "ListItem", "position": 27, "url": "https://oondraa.github.io/OpenStudent/skola/daneta/", "name": "Daneta"}, {"@type": "ListItem", "position": 28, "url": "https://oondraa.github.io/OpenStudent/skola/prointepo/", "name": "PROINTEPO"}, {"@type": "ListItem", "position": 29, "url": "https://oondraa.github.io/OpenStudent/skola/spsstav/", "name": "SPŠ stavební"}, {"@type": "ListItem", "position": 30, "url": "https://oondraa.github.io/OpenStudent/skola/sionhs/", "name": "Sion High School"}, {"@type": "ListItem", "position": 31, "url": "https://oondraa.github.io/OpenStudent/skola/specialni/", "name": "Speciální školy HK"}, {"@type": "ListItem", "position": 32, "url": "https://oondraa.github.io/OpenStudent/skola/sspp/", "name": "SŠ profesní přípravy"}, {"@type": "ListItem", "position": 33, "url": "https://oondraa.github.io/OpenStudent/skola/sssog/", "name": "SŠ služeb, obchodu a gastronomie"}, {"@type": "ListItem", "position": 34, "url": "https://oondraa.github.io/OpenStudent/skola/vizual/", "name": "SŠ vizuální tvorby"}, {"@type": "ListItem", "position": 35, "url": "https://oondraa.github.io/OpenStudent/skola/szs/", "name": "VOŠ a SŠ zdravotnická"}, {"@type": "ListItem", "position": 36, "url": "https://oondraa.github.io/OpenStudent/skola/zs-scio/", "name": "ScioŠkola"}, {"@type": "ListItem", "position": 37, "url": "https://oondraa.github.io/OpenStudent/skola/zs-erazim/", "name": "ZŠ Erazim"}, {"@type": "ListItem", "position": 38, "url": "https://oondraa.github.io/OpenStudent/skola/zs-krok/", "name": "ZŠ Krok"}, {"@type": "ListItem", "position": 39, "url": "https://oondraa.github.io/OpenStudent/skola/zs-kukleny/", "name": "ZŠ Kukleny"}, {"@type": "ListItem", "position": 40, "url": "https://oondraa.github.io/OpenStudent/skola/zs-malsovalhota/", "name": "ZŠ Malšova Lhota"}, {"@type": "ListItem", "position": 41, "url": "https://oondraa.github.io/OpenStudent/skola/zs-horakove/", "name": "ZŠ Milady Horákové"}, {"@type": "ListItem", "position": 42, "url": "https://oondraa.github.io/OpenStudent/skola/zs-sion/", "name": "ZŠ Sion"}, {"@type": "ListItem", "position": 43, "url": "https://oondraa.github.io/OpenStudent/skola/zs-svobodnedvory/", "name": "ZŠ Svobodné Dvory"}, {"@type": "ListItem", "position": 44, "url": "https://oondraa.github.io/OpenStudent/skola/zs-talent/", "name": "ZŠ Talent"}, {"@type": "ListItem", "position": 45, "url": "https://oondraa.github.io/OpenStudent/skola/zs-diakonie/", "name": "ZŠ speciální Diakonie"}, {"@type": "ListItem", "position": 46, "url": "https://oondraa.github.io/OpenStudent/skola/zs-stefcova/", "name": "ZŠ Štefcova"}]}</script>
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="og-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;600;700&display=swap" rel="stylesheet" />
     <style>
-      /* Same material as OpenSISAKHK's site and the app's "Nový" style: warm wallpaper, glass panels, one blue accent, ember for the brand. */
+      /* Same material as OpenSISAKHK's site and the app's "Nový" style: warm wallpaper, glass panels, one green accent, the same green for the brand. */
       :root {
         --wall:
-          radial-gradient(60% 40% at 10% 8%, rgb(214, 160, 92) 0%, rgba(214, 160, 92, 0) 100%),
-          radial-gradient(55% 35% at 95% 30%, rgb(120, 86, 64) 0%, rgba(120, 86, 64, 0) 100%),
-          radial-gradient(70% 40% at 20% 62%, rgb(196, 176, 158) 0%, rgba(196, 176, 158, 0) 100%),
-          radial-gradient(60% 40% at 90% 85%, rgb(96, 110, 140) 0%, rgba(96, 110, 140, 0) 100%),
-          radial-gradient(60% 35% at 5% 98%, rgb(52, 44, 66) 0%, rgba(52, 44, 66, 0) 100%),
-          linear-gradient(165deg, rgb(168, 128, 92), rgb(206, 196, 184) 50%, rgb(120, 118, 138));
+          radial-gradient(60% 40% at 10% 8%, rgb(108, 196, 140) 0%, rgba(108, 196, 140, 0) 100%),
+          radial-gradient(55% 35% at 95% 30%, rgb(52, 112, 82) 0%, rgba(52, 112, 82, 0) 100%),
+          radial-gradient(70% 40% at 20% 62%, rgb(176, 204, 184) 0%, rgba(176, 204, 184, 0) 100%),
+          radial-gradient(60% 40% at 90% 85%, rgb(86, 120, 136) 0%, rgba(86, 120, 136, 0) 100%),
+          radial-gradient(60% 35% at 5% 98%, rgb(30, 52, 44) 0%, rgba(30, 52, 44, 0) 100%),
+          linear-gradient(165deg, rgb(92, 156, 116), rgb(198, 214, 202) 50%, rgb(96, 122, 130));
         --glass: rgba(255, 255, 255, 0.55);
         --glass-strong: rgba(255, 255, 255, 0.78);
-        --ring: 1.25px 0 0 -0.75px rgb(219, 219, 219), -1.25px 0 0 -0.75px rgb(219, 219, 219), 0 0 0 0.5px rgba(219, 219, 219, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 8px 32px rgba(60, 40, 20, 0.1);
-        --ring-bar: 1.25px 0 0 -0.75px rgb(219, 219, 219), -1.25px 0 0 -0.75px rgb(219, 219, 219), 0 0 0 0.5px rgb(219, 219, 219), 0 10px 40px rgba(60, 40, 20, 0.18);
+        --ring: 1.25px 0 0 -0.75px rgb(219, 219, 219), -1.25px 0 0 -0.75px rgb(219, 219, 219), 0 0 0 0.5px rgba(219, 219, 219, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 8px 32px rgba(20, 50, 34, 0.1);
+        --ring-bar: 1.25px 0 0 -0.75px rgb(219, 219, 219), -1.25px 0 0 -0.75px rgb(219, 219, 219), 0 0 0 0.5px rgb(219, 219, 219), 0 10px 40px rgba(20, 50, 34, 0.18);
         --text: #111113;
         --text-2: rgba(50, 46, 52, 0.74);
         --text-3: rgba(60, 60, 67, 0.42);
         --sep: rgba(60, 60, 67, 0.16);
         --fill: rgba(118, 118, 128, 0.14);
-        --accent: #0088ff;
-        --accent-ink: #0068d6;
-        --ember: #ff5c1a;
-        --ember-ink: #d9480f;
+        --accent: #00a36c;
+        --accent-ink: #008a5b;
+        --ember: #00a36c;
+        --ember-ink: #008a5b;
         --ok: #1f9e46;
         --warn: #c26a00;
         --bad: #d70015;
@@ -62,7 +68,7 @@
       }
       @media (prefers-color-scheme: dark) {
         :root {
-          --wall: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), radial-gradient(60% 40% at 10% 8%, rgb(214, 160, 92) 0%, rgba(214, 160, 92, 0) 100%), radial-gradient(55% 35% at 95% 30%, rgb(120, 86, 64) 0%, rgba(120, 86, 64, 0) 100%), radial-gradient(70% 40% at 20% 62%, rgb(196, 176, 158) 0%, rgba(196, 176, 158, 0) 100%), radial-gradient(60% 40% at 90% 85%, rgb(96, 110, 140) 0%, rgba(96, 110, 140, 0) 100%), radial-gradient(60% 35% at 5% 98%, rgb(52, 44, 66) 0%, rgba(52, 44, 66, 0) 100%), linear-gradient(165deg, rgb(168, 128, 92), rgb(206, 196, 184) 50%, rgb(120, 118, 138));
+          --wall: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), radial-gradient(60% 40% at 10% 8%, rgb(108, 196, 140) 0%, rgba(108, 196, 140, 0) 100%), radial-gradient(55% 35% at 95% 30%, rgb(52, 112, 82) 0%, rgba(52, 112, 82, 0) 100%), radial-gradient(70% 40% at 20% 62%, rgb(176, 204, 184) 0%, rgba(176, 204, 184, 0) 100%), radial-gradient(60% 40% at 90% 85%, rgb(86, 120, 136) 0%, rgba(86, 120, 136, 0) 100%), radial-gradient(60% 35% at 5% 98%, rgb(30, 52, 44) 0%, rgba(30, 52, 44, 0) 100%), linear-gradient(165deg, rgb(92, 156, 116), rgb(198, 214, 202) 50%, rgb(96, 122, 130));
           --glass: rgba(26, 26, 26, 0.5);
           --glass-strong: rgba(30, 30, 32, 0.8);
           --ring: 1.25px 0 0 -0.75px rgba(166, 166, 166, 0.6), -1.25px 0 0 -0.75px rgba(166, 166, 166, 0.6), 0 0 0 0.5px rgba(166, 166, 166, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 8px 32px rgba(0, 0, 0, 0.3);
@@ -72,9 +78,9 @@
           --text-3: rgba(235, 235, 245, 0.34);
           --sep: rgba(84, 84, 88, 0.65);
           --fill: rgba(118, 118, 128, 0.28);
-          --accent: #0091ff;
-          --accent-ink: #4aaeff;
-          --ember-ink: #ff8a50;
+          --accent: #19b87e;
+          --accent-ink: #3ecf8e;
+          --ember-ink: #3ecf8e;
           --ok: #30d158;
           --warn: #ffb340;
           --bad: #ff6961;
@@ -84,8 +90,8 @@
 
       * { box-sizing: border-box; }
       html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-      body { margin: 0; font: 400 1.0625rem/1.55 var(--font); color: var(--text); -webkit-font-smoothing: antialiased; overflow-x: hidden; background: #c4ab92; }
-      @media (prefers-color-scheme: dark) { body { background: #2a2522; } }
+      body { margin: 0; font: 400 1.0625rem/1.55 var(--font); color: var(--text); -webkit-font-smoothing: antialiased; overflow-x: hidden; background: #9cc0a8; }
+      @media (prefers-color-scheme: dark) { body { background: #1c2621; } }
       body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: var(--wall); }
       a { color: inherit; }
       img { display: block; max-width: 100%; }
@@ -110,12 +116,12 @@
       @media (max-width: 760px) { .nav-link { display: none; } }
 
       /* ---------- buttons ---------- */
-      .cta { display: inline-flex; align-items: center; gap: 10px; padding: 15px 26px; border-radius: 99px; background: var(--accent); color: #fff; font-weight: 600; font-size: 1.04rem; text-decoration: none; box-shadow: 0 10px 28px rgba(0, 110, 230, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.25); transition: transform 300ms var(--spring), box-shadow 300ms, background-color 200ms; }
-      .cta:hover { transform: translateY(-1px); background: #0a8fff; box-shadow: 0 14px 34px rgba(0, 110, 230, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.25); }
+      .cta { display: inline-flex; align-items: center; gap: 10px; padding: 15px 26px; border-radius: 99px; background: var(--accent); color: #fff; font-weight: 600; font-size: 1.04rem; text-decoration: none; box-shadow: 0 10px 28px rgba(0, 120, 80, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.25); transition: transform 300ms var(--spring), box-shadow 300ms, background-color 200ms; }
+      .cta:hover { transform: translateY(-1px); background: #009462; box-shadow: 0 14px 34px rgba(0, 120, 80, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.25); }
       .cta:active { transform: scale(0.97); }
       .cta svg { width: 18px; height: 18px; transition: transform 300ms var(--spring); }
       .cta:hover svg { transform: translateX(3px); }
-      .cta.small { padding: 10px 18px; font-size: 0.94rem; box-shadow: 0 6px 18px rgba(0, 110, 230, 0.28); }
+      .cta.small { padding: 10px 18px; font-size: 0.94rem; box-shadow: 0 6px 18px rgba(0, 120, 80, 0.28); }
       .text-link { font-weight: 600; color: var(--text); text-decoration: none; padding: 12px 6px; border-bottom: 1.5px solid var(--sep); transition: border-color 200ms; }
       .text-link:hover { border-color: var(--text); }
 
@@ -134,8 +140,8 @@
       @keyframes rise { to { opacity: 1; transform: none; } }
 
       /* ---------- phone + the app, drawn in CSS (until real screenshots land in shots/) ---------- */
-      .phone { position: relative; width: 100%; max-width: 320px; aspect-ratio: 9 / 19.4; padding: 8px; border-radius: 50px; background: #18181a; box-shadow: 0 40px 80px rgba(40, 24, 10, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.12) inset; }
-      .phone .screen { position: relative; height: 100%; border-radius: 42px; overflow: hidden; background: var(--wall); background-color: #c4ab92; container-type: inline-size; }
+      .phone { position: relative; width: 100%; max-width: 320px; aspect-ratio: 9 / 19.4; padding: 8px; border-radius: 50px; background: #18181a; box-shadow: 0 40px 80px rgba(10, 34, 22, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.12) inset; }
+      .phone .screen { position: relative; height: 100%; border-radius: 42px; overflow: hidden; background: var(--wall); background-color: #9cc0a8; container-type: inline-size; }
       .phone .screen > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
       .hero-phone { position: relative; justify-self: center; width: 100%; max-width: min(320px, 44vh); }
       .hero-phone .phone { animation: phone-in 1100ms var(--spring) 150ms both; }
@@ -193,7 +199,7 @@
       .start { padding: 40px 0 30px; }
       .start ol { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
       .start li { display: flex; gap: 14px; align-items: flex-start; padding: 22px; border-radius: 26px; }
-      .start .n { flex: none; width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center; font-weight: 700; color: var(--accent-ink); background: rgba(0, 136, 255, 0.14); }
+      .start .n { flex: none; width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center; font-weight: 700; color: var(--accent-ink); background: rgba(0, 163, 108, 0.14); }
       .start b { display: block; margin-bottom: 3px; font-size: 1.04rem; }
       .start p { margin: 0; color: var(--text-2); font-size: 0.94rem; }
       .code { display: inline-flex; gap: 4px; margin-top: 8px; }
@@ -215,7 +221,7 @@
       .feat p { margin: 0; max-width: 44ch; font-size: 1.08rem; color: var(--text-2); }
       .ticks { margin: 22px 0 0; padding: 18px 20px; list-style: none; display: flex; flex-direction: column; gap: 10px; max-width: 46ch; border-radius: 24px; }
       .ticks li { position: relative; padding-left: 26px; font-size: 0.98rem; line-height: 1.45; }
-      .ticks li::before { content: ""; position: absolute; left: 2px; top: 0.5em; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px rgba(0, 136, 255, 0.16); }
+      .ticks li::before { content: ""; position: absolute; left: 2px; top: 0.5em; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px rgba(0, 163, 108, 0.16); }
       .shot { margin: 0; position: relative; padding: 24px; border-radius: 34px; }
       .shot > img { width: 100%; border-radius: 22px; }
       .shot-cap { margin-top: 14px; font-size: 0.82rem; color: var(--text-3); text-align: right; }
@@ -308,8 +314,11 @@
 
       /* ---------- schools ---------- */
       .schools h3 { margin: 52px 0 16px; font: 600 1.15rem var(--display); letter-spacing: -0.01em; }
+      .screen img.shot { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
       .school-grid { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 10px; }
-      .school { display: grid; grid-template-columns: 64px 1fr; gap: 14px; align-items: center; padding: 12px 16px 12px 12px; border-radius: 22px; }
+      .school { padding: 0; border-radius: 22px; transition: transform 200ms var(--spring); }
+      .school:hover { transform: translateY(-2px); }
+      .school > a { display: grid; grid-template-columns: 64px 1fr; gap: 14px; align-items: center; padding: 12px 16px 12px 12px; color: inherit; text-decoration: none; border-radius: 22px; }
       .logo { width: 64px; height: 48px; padding: 6px; border-radius: 13px; background: #fff; box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.08); display: grid; place-items: center; overflow: hidden; }
       .logo img { width: 100%; height: 100%; object-fit: contain; }
       .logo.dark { background: #1c1c1e; }
@@ -318,7 +327,7 @@
       .school .full { display: block; font-size: 0.8rem; line-height: 1.35; color: var(--text-2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
       .school .kind { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 5px; }
       .school .kind span { padding: 2px 8px; border-radius: 8px; font-size: 0.74rem; font-weight: 600; color: var(--text-2); background: var(--fill); }
-      .school .kind span.users { color: var(--accent-ink); background: rgba(0, 136, 255, 0.12); }
+      .school .kind span.users { color: var(--accent-ink); background: rgba(0, 163, 108, 0.12); }
       .soon { margin-top: 40px; padding: 24px; border-radius: 28px; }
       .soon b { display: block; margin-bottom: 4px; font: 600 1.08rem var(--display); }
       .soon p { margin: 0 0 14px; max-width: 70ch; color: var(--text-2); font-size: 0.95rem; }
@@ -328,7 +337,7 @@
       /* ---------- privacy ---------- */
       .privacy-grid { margin-top: 48px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
       .privacy-grid article { padding: 24px; border-radius: 28px; }
-      .privacy-grid .ico { width: 42px; height: 42px; margin-bottom: 16px; border-radius: 13px; display: grid; place-items: center; color: var(--accent-ink); background: rgba(0, 136, 255, 0.13); }
+      .privacy-grid .ico { width: 42px; height: 42px; margin-bottom: 16px; border-radius: 13px; display: grid; place-items: center; color: var(--accent-ink); background: rgba(0, 163, 108, 0.13); }
       .privacy-grid .ico svg { width: 22px; height: 22px; }
       .privacy-grid h3 { margin: 0 0 6px; font: 600 1.12rem/1.25 var(--display); letter-spacing: -0.01em; }
       .privacy-grid p { margin: 0; font-size: 0.95rem; color: var(--text-2); }
@@ -338,7 +347,7 @@
       .os-switch button { position: relative; z-index: 1; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 20px; border: 0; border-radius: 99px; background: none; color: var(--text-2); font: inherit; font-weight: 600; cursor: pointer; transition: color 300ms; }
       .os-switch button[aria-selected="true"] { color: #fff; }
       .os-switch svg { width: 17px; height: 17px; }
-      .os-thumb { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 8px) / 3); border-radius: 99px; background: var(--accent); box-shadow: 0 6px 18px rgba(0, 110, 230, 0.3); transition: transform 450ms var(--spring); }
+      .os-thumb { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 8px) / 3); border-radius: 99px; background: var(--accent); box-shadow: 0 6px 18px rgba(0, 120, 80, 0.3); transition: transform 450ms var(--spring); }
       .os-switch[data-os="android"] .os-thumb { transform: translateX(100%); }
       .os-switch[data-os="desktop"] .os-thumb { transform: translateX(200%); }
       .install { margin-top: 26px; display: grid; }
@@ -347,7 +356,7 @@
       .install-steps li:nth-child(2) { transition-delay: 60ms; } .install-steps li:nth-child(3) { transition-delay: 120ms; } .install-steps li:nth-child(4) { transition-delay: 180ms; }
       .install[data-os="ios"] [data-for="ios"] li, .install[data-os="android"] [data-for="android"] li, .install[data-os="desktop"] [data-for="desktop"] li { visibility: visible; }
       .install.seen[data-os="ios"] [data-for="ios"] li, .install.seen[data-os="android"] [data-for="android"] li, .install.seen[data-os="desktop"] [data-for="desktop"] li { opacity: 1; transform: none; pointer-events: auto; }
-      .install-steps .n { flex: none; width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center; font-weight: 700; color: var(--accent-ink); background: rgba(0, 136, 255, 0.14); }
+      .install-steps .n { flex: none; width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center; font-weight: 700; color: var(--accent-ink); background: rgba(0, 163, 108, 0.14); }
       .install-steps b { display: block; margin-bottom: 4px; font-size: 1.02rem; }
       .install-steps p { margin: 0; color: var(--text-2); font-size: 0.93rem; }
       .install-steps a { color: var(--accent-ink); font-weight: 600; text-decoration: none; }
@@ -385,7 +394,7 @@
 
       /* ---------- final ---------- */
       .final .box { padding: 76px 24px; border-radius: 40px; text-align: center; }
-      .final img.mark { width: 88px; height: 88px; margin: 0 auto 26px; border-radius: 22px; box-shadow: 0 18px 44px rgba(200, 70, 10, 0.3); }
+      .final img.mark { width: 88px; height: 88px; margin: 0 auto 26px; border-radius: 22px; box-shadow: 0 18px 44px rgba(0, 110, 72, 0.3); }
       .final .sub { margin: 0 auto 32px; }
       footer { padding: 40px 0 64px; color: var(--text-2); font-size: 0.9rem; text-align: center; }
       footer p { max-width: 72ch; margin: 0 auto 10px; }
@@ -433,7 +442,7 @@
           <a class="nav-link" href="#jidelna">Jídelna</a>
           <a class="nav-link" href="#skoly">Školy</a>
           <a class="nav-link" href="#otazky">Otázky</a>
-          <a class="cta small app-link" href="https://github.com/oondraa/OpenStudent#readme">Otevřít appku</a>
+          <a class="cta small app-link" href="https://openstudent.opensisakhk.workers.dev/">Otevřít appku</a>
         </span>
       </div>
     </nav>
@@ -443,10 +452,10 @@
         <div class="wrap">
           <div>
             <p class="kicker rise" style="--d: 60ms"><b>Pro ZŠ, SŠ a VOŠ v Hradci Králové.</b> <span id="kicker-count">Zdarma, bez reklam.</span></p>
-            <h1 class="rise" style="--d: 140ms">Školní appka<br /><span class="soft">pro celý Hradec.</span></h1>
+            <h1 class="rise" style="--d: 140ms">Školní systém<br /><span class="soft">pro celý Hradec Králové.</span></h1>
             <p class="lead rise" style="--d: 240ms">Rozvrh tvojí třídy se suplováním. Co je k obědu a kdy je v jídelně nejmíň lidí. Volné učebny, kdo kdy končí a kam to stihneš o pauze. Bez e-mailu a bez školního hesla.</p>
             <div class="actions rise" style="--d: 340ms">
-              <a class="cta app-link" href="https://github.com/oondraa/OpenStudent#readme">
+              <a class="cta app-link" href="https://openstudent.opensisakhk.workers.dev/">
                 Otevřít aplikaci
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
               </a>
@@ -459,34 +468,9 @@
             </ul>
           </div>
           <div class="hero-phone">
-            <!-- SCREENSHOT SLOT: hero. Až bude screenshot přehledu, ulož ho jako shots/home.webp (780×1688)
-                 a celý <div class="app">…</div> nahraď: <img src="shots/home.webp" alt="Přehled v OpenŠtudentu: karta Teď a Další a rozvrh dne se suplováním" /> -->
-            <div class="phone" role="img" aria-label="Ukázka appky: karta Teď s běžící hodinou, Další hodina se suplováním a rozvrh dne s odpadlou hodinou a obědem">
+            <div class="phone">
               <div class="screen">
-                <div class="app" aria-hidden="true">
-                  <div class="status"><span>9:23</span><i></i><span>●●●</span></div>
-                  <div class="app-h"><b>Úterý</b><span>ZŠ Sever · 8.B</span></div>
-                  <div class="card">
-                    <div class="now-label">Teď <span>ještě 17 min</span></div>
-                    <div class="now-subj">Matematika</div>
-                    <div class="now-meta">2. hodina · učebna 214 · do 9:40</div>
-                    <div class="prog"><i></i></div>
-                    <div class="next"><span>Další</span><b>10:00 Fyzika · 108</b><em class="tag supl">supl.</em></div>
-                  </div>
-                  <div class="card lessons">
-                    <div class="lesson"><span class="n">1</span><span class="t">8:00</span><b>Čeština</b><span class="t">201</span></div>
-                    <div class="lesson cur"><span class="n">2</span><span class="t">8:55</span><b>Matematika</b><span class="t">214</span></div>
-                    <div class="lesson"><span class="n">3</span><span class="t">10:00</span><b>Fyzika</b><em class="tag supl">supl.</em></div>
-                    <div class="lesson gone"><span class="n">4</span><span class="t">10:55</span><b>Angličtina</b><em class="tag off">odpadá</em></div>
-                    <div class="lesson"><span class="n">5</span><span class="t">11:50</span><b>Dějepis</b><span class="t">105</span></div>
-                    <div class="lesson lunch"><span class="n"></span><span class="t">12:35</span><b>Oběd</b><span class="t">kuře</span></div>
-                  </div>
-                  <div class="card">
-                    <div class="now-label">Jídelna <span>nejlíp 13:05</span></div>
-                    <div class="crowd"><i style="height:12%"></i><i style="height:30%"></i><i style="height:42%"></i><i style="height:26%"></i><i style="height:48%"></i><i style="height:88%"></i><i style="height:100%"></i><i style="height:74%"></i><i style="height:40%"></i><i class="best" style="height:18%"></i><i class="best" style="height:16%"></i><i style="height:46%"></i><i style="height:62%"></i><i style="height:38%"></i><i style="height:20%"></i><i style="height:10%"></i></div>
-                  </div>
-                  <div class="tabbar"><span class="on">Rozvrh</span><span>Obědy</span><span>Testy</span><span>Více</span></div>
-                </div>
+                <img class="shot" src="shots/timetable.webp" width="780" height="1688" fetchpriority="high" alt="Rozvrh třídy 9.C ze ZŠ SNP v appce OpenŠtudent: karta Teď s běžící hodinou informatiky a rozvrh dne s přestávkami a obědem" />
               </div>
             </div>
             <div class="toast t1" aria-hidden="true">
@@ -508,7 +492,7 @@
           <ol>
             <li class="glass reveal"><span class="n">1</span><div><b>Klepni na Začít</b><p>Žádný e-mail, žádné heslo, žádná registrace.</p></div></li>
             <li class="glass reveal" style="--d: 80ms"><span class="n">2</span><div><b>Vyber školu a třídu</b><p>Žádné ověřování přes školu. Na další zařízení si účet přeneseš passkeyem (otisk prstu nebo obličej).</p></div></li>
-            <li class="glass reveal" style="--d: 160ms"><span class="n">3</span><div><b>Vyber školu a třídu</b><p>A klidně i skupiny, třeba jazyk nebo seminář. Rozvrh máš hned.</p></div></li>
+            <li class="glass reveal" style="--d: 160ms"><span class="n">3</span><div><b>Případně skupiny</b><p>A klidně i skupiny, třeba jazyk nebo seminář. Rozvrh máš hned.</p></div></li>
           </ol>
         </div>
       </div>
@@ -576,7 +560,7 @@
                 <div><b>12:40</b>špička</div>
                 <div><b>11:15</b>otvírá výdej</div>
               </div>
-              <svg class="chart" viewBox="0 0 600 220" role="img" aria-label="Ukázka křivky: špička ve 12:40, nejmenší fronta mezi 13:05 a 13:20"><defs><linearGradient id="crowd-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0088ff" stop-opacity="0.38"/><stop offset="1" stop-color="#0088ff" stop-opacity="0.02"/></linearGradient></defs><text class="axis" x="52.9" y="212" text-anchor="middle">11:30</text><line class="grid" x1="52.9" x2="52.9" y1="24" y2="190" /><text class="axis" x="232.6" y="212" text-anchor="middle">12:30</text><line class="grid" x1="232.6" x2="232.6" y1="24" y2="190" /><text class="axis" x="412.3" y="212" text-anchor="middle">13:30</text><line class="grid" x1="412.3" x2="412.3" y1="24" y2="190" /><text class="axis" x="589.0" y="212" text-anchor="middle">14:30</text><line class="grid" x1="589.0" x2="589.0" y1="24" y2="190" /><rect class="best" x="337.4" y="24" width="44.9" height="166" rx="6" /><path class="area" d="M8.0 182.7 L17.0 182.0 L26.0 180.7 L35.0 178.5 L43.9 175.1 L52.9 170.3 L61.9 164.2 L70.9 157.2 L79.9 150.2 L88.9 144.4 L97.8 140.9 L106.8 140.3 L115.8 142.8 L124.8 147.8 L133.8 154.2 L142.8 160.5 L151.8 165.7 L160.7 168.7 L169.7 168.6 L178.7 165.1 L187.7 157.6 L196.7 146.1 L205.7 130.5 L214.6 111.6 L223.6 90.7 L232.6 69.7 L241.6 51.2 L250.6 37.7 L259.6 31.1 L268.6 32.4 L277.5 41.5 L286.5 57.0 L295.5 76.6 L304.5 97.7 L313.5 118.2 L322.5 136.0 L331.4 150.0 L340.4 159.7 L349.4 164.8 L358.4 165.2 L367.4 160.9 L376.4 152.1 L385.4 139.5 L394.3 124.5 L403.3 109.2 L412.3 96.4 L421.3 88.3 L430.3 86.6 L439.3 91.1 L448.2 100.2 L457.2 111.1 L466.2 121.2 L475.2 128.8 L484.2 133.8 L493.2 137.5 L502.2 141.7 L511.1 147.7 L520.1 155.5 L529.1 164.2 L538.1 172.4 L547.1 179.1 L556.1 183.9 L565.0 186.9 L574.0 188.7 L583.0 189.5 L592.0 189.9 L592 190 L8 190 Z" /><path class="line" d="M8.0 182.7 L17.0 182.0 L26.0 180.7 L35.0 178.5 L43.9 175.1 L52.9 170.3 L61.9 164.2 L70.9 157.2 L79.9 150.2 L88.9 144.4 L97.8 140.9 L106.8 140.3 L115.8 142.8 L124.8 147.8 L133.8 154.2 L142.8 160.5 L151.8 165.7 L160.7 168.7 L169.7 168.6 L178.7 165.1 L187.7 157.6 L196.7 146.1 L205.7 130.5 L214.6 111.6 L223.6 90.7 L232.6 69.7 L241.6 51.2 L250.6 37.7 L259.6 31.1 L268.6 32.4 L277.5 41.5 L286.5 57.0 L295.5 76.6 L304.5 97.7 L313.5 118.2 L322.5 136.0 L331.4 150.0 L340.4 159.7 L349.4 164.8 L358.4 165.2 L367.4 160.9 L376.4 152.1 L385.4 139.5 L394.3 124.5 L403.3 109.2 L412.3 96.4 L421.3 88.3 L430.3 86.6 L439.3 91.1 L448.2 100.2 L457.2 111.1 L466.2 121.2 L475.2 128.8 L484.2 133.8 L493.2 137.5 L502.2 141.7 L511.1 147.7 L520.1 155.5 L529.1 164.2 L538.1 172.4 L547.1 179.1 L556.1 183.9 L565.0 186.9 L574.0 188.7 L583.0 189.5 L592.0 189.9" /><text class="pin ok" x="359.9" y="16" text-anchor="middle">nejlíp</text><circle cx="262.6" cy="30.6" r="4.5" fill="var(--accent)" /><text class="pin peak" x="272.6" y="34.6">špička</text></svg>
+              <svg class="chart" viewBox="0 0 600 220" role="img" aria-label="Ukázka křivky: špička ve 12:40, nejmenší fronta mezi 13:05 a 13:20"><defs><linearGradient id="crowd-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#00a36c" stop-opacity="0.38"/><stop offset="1" stop-color="#00a36c" stop-opacity="0.02"/></linearGradient></defs><text class="axis" x="52.9" y="212" text-anchor="middle">11:30</text><line class="grid" x1="52.9" x2="52.9" y1="24" y2="190" /><text class="axis" x="232.6" y="212" text-anchor="middle">12:30</text><line class="grid" x1="232.6" x2="232.6" y1="24" y2="190" /><text class="axis" x="412.3" y="212" text-anchor="middle">13:30</text><line class="grid" x1="412.3" x2="412.3" y1="24" y2="190" /><text class="axis" x="589.0" y="212" text-anchor="middle">14:30</text><line class="grid" x1="589.0" x2="589.0" y1="24" y2="190" /><rect class="best" x="337.4" y="24" width="44.9" height="166" rx="6" /><path class="area" d="M8.0 182.7 L17.0 182.0 L26.0 180.7 L35.0 178.5 L43.9 175.1 L52.9 170.3 L61.9 164.2 L70.9 157.2 L79.9 150.2 L88.9 144.4 L97.8 140.9 L106.8 140.3 L115.8 142.8 L124.8 147.8 L133.8 154.2 L142.8 160.5 L151.8 165.7 L160.7 168.7 L169.7 168.6 L178.7 165.1 L187.7 157.6 L196.7 146.1 L205.7 130.5 L214.6 111.6 L223.6 90.7 L232.6 69.7 L241.6 51.2 L250.6 37.7 L259.6 31.1 L268.6 32.4 L277.5 41.5 L286.5 57.0 L295.5 76.6 L304.5 97.7 L313.5 118.2 L322.5 136.0 L331.4 150.0 L340.4 159.7 L349.4 164.8 L358.4 165.2 L367.4 160.9 L376.4 152.1 L385.4 139.5 L394.3 124.5 L403.3 109.2 L412.3 96.4 L421.3 88.3 L430.3 86.6 L439.3 91.1 L448.2 100.2 L457.2 111.1 L466.2 121.2 L475.2 128.8 L484.2 133.8 L493.2 137.5 L502.2 141.7 L511.1 147.7 L520.1 155.5 L529.1 164.2 L538.1 172.4 L547.1 179.1 L556.1 183.9 L565.0 186.9 L574.0 188.7 L583.0 189.5 L592.0 189.9 L592 190 L8 190 Z" /><path class="line" d="M8.0 182.7 L17.0 182.0 L26.0 180.7 L35.0 178.5 L43.9 175.1 L52.9 170.3 L61.9 164.2 L70.9 157.2 L79.9 150.2 L88.9 144.4 L97.8 140.9 L106.8 140.3 L115.8 142.8 L124.8 147.8 L133.8 154.2 L142.8 160.5 L151.8 165.7 L160.7 168.7 L169.7 168.6 L178.7 165.1 L187.7 157.6 L196.7 146.1 L205.7 130.5 L214.6 111.6 L223.6 90.7 L232.6 69.7 L241.6 51.2 L250.6 37.7 L259.6 31.1 L268.6 32.4 L277.5 41.5 L286.5 57.0 L295.5 76.6 L304.5 97.7 L313.5 118.2 L322.5 136.0 L331.4 150.0 L340.4 159.7 L349.4 164.8 L358.4 165.2 L367.4 160.9 L376.4 152.1 L385.4 139.5 L394.3 124.5 L403.3 109.2 L412.3 96.4 L421.3 88.3 L430.3 86.6 L439.3 91.1 L448.2 100.2 L457.2 111.1 L466.2 121.2 L475.2 128.8 L484.2 133.8 L493.2 137.5 L502.2 141.7 L511.1 147.7 L520.1 155.5 L529.1 164.2 L538.1 172.4 L547.1 179.1 L556.1 183.9 L565.0 186.9 L574.0 188.7 L583.0 189.5 L592.0 189.9" /><text class="pin ok" x="359.9" y="16" text-anchor="middle">nejlíp</text><circle cx="262.6" cy="30.6" r="4.5" fill="var(--accent)" /><text class="pin peak" x="272.6" y="34.6">špička</text></svg>
               <figcaption class="shot-cap">Ukázka. V appce je odhad na každý školní den.</figcaption>
             </figure>
             <div class="side">
@@ -676,66 +660,63 @@
           <h2 class="reveal" style="--d: 80ms">Rozvrhy hodin<br />hradeckých škol.</h2>
           <p class="sub reveal" style="--d: 160ms">OpenŠtudent umí každou školu v Hradci Králové, která zveřejňuje rozvrh bez přihlášení. V Bakalářích, EduPage nebo KybernaIS. Najdi tu svoji.</p>
 
+          <!-- SCHOOLS:START (generated by scripts/build_site.py) -->
           <h3 class="reveal">Střední a vyšší odborné školy</h3>
           <ul class="school-grid">
-            <li class="school glass" data-id="bisgym"><span class="logo"><img src="logos/bisgym.svg" alt="Logo: Biskupské gymnázium" loading="lazy" decoding="async" /></span><div><b>Biskupské gymnázium</b><span class="full">Biskupské gymnázium, církevní základní škola, mateřská škola a základní umělecká škola Hradec Králové</span><span class="kind"><span>Gymnázium</span><span>Bakaláři</span></span></div></li>
-            <li class="school glass" data-id="gbn"><span class="logo"><img src="logos/gbn.webp" alt="Logo: Gymnázium B. Němcové" loading="lazy" decoding="async" /></span><div><b>Gymnázium B. Němcové</b><span class="full">Gymnázium Boženy Němcové, Hradec Králové, Pospíšilova tř. 324</span><span class="kind"><span>Gymnázium</span><span>Bakaláři</span></span></div></li>
-            <li class="school glass" data-id="gjkt"><span class="logo"><img src="logos/gjkt.webp" alt="Logo: Gymnázium J. K. Tyla" loading="lazy" decoding="async" /></span><div><b>Gymnázium J. K. Tyla</b><span class="full">Gymnázium J. K. Tyla, Hradec Králové, Tylovo nábř. 682</span><span class="kind"><span>Gymnázium</span><span>Bakaláři</span></span></div></li>
-            <li class="school glass" data-id="hotelovka"><span class="logo"><img src="logos/hotelovka.webp" alt="Logo: Hotelová škola" loading="lazy" decoding="async" /></span><div><b>Hotelová škola</b><span class="full">Hotelová škola Hradec Králové, s.r.o.</span><span class="kind"><span>SŠ</span><span>Bakaláři</span></span></div></li>
-            <li class="school glass" data-id="oahk"><span class="logo"><img src="logos/oahk.webp" alt="Logo: OA, SOŠ a jazyková škola" loading="lazy" decoding="async" /></span><div><b>OA, SOŠ a jazyková škola</b><span class="full">Obchodní akademie, Střední odborná škola a Jazyková škola s právem státní jazykové zkoušky, Hradec Králové</span><span class="kind"><span>SŠ</span><span>Bakaláři</span></span></div></li>
-            <li class="school glass" data-id="soavos"><span class="logo"><img src="logos/soavos.webp" alt="Logo: OA, SPgŠ a VOŠ" loading="lazy" decoding="async" /></span><div><b>OA, SPgŠ a VOŠ</b><span class="full">Obchodní akademie, Střední pedagogická škola, Vyšší odborná škola a Jazyková škola s právem státní jazykové zkoušky, s.r.o.</span><span class="kind"><span>SŠ a VOŠ</span><span>Bakaláři</span></span></div></li>
-            <li class="school glass" data-id="vocelova"><span class="logo"><img src="logos/vocelova.svg" alt="Logo: SOŠ a SOU Vocelova" loading="lazy" decoding="async" /></span><div><b>SOŠ a SOU Vocelova</b><span class="full">Střední odborná škola a Střední odborné učiliště, Hradec Králové, Vocelova 1338</span><span class="kind"><span>SŠ</span><span>Bakaláři</span></span></div></li>
-            <li class="school glass" data-id="sosvet"><span class="logo"><img src="logos/sosvet.webp" alt="Logo: SOŠ veterinární" loading="lazy" decoding="async" /></span><div><b>SOŠ veterinární</b><span class="full">Střední odborná škola veterinární, Hradec Králové-Kukleny, Pražská 68</span><span class="kind"><span>SŠ</span><span>Bakaláři</span></span></div></li>
-            <li class="school glass" data-id="hradebni"><span class="logo"><img src="logos/hradebni.webp" alt="Logo: SPŠ, SOŠ a SOU Hradební" loading="lazy" decoding="async" /></span><div><b>SPŠ, SOŠ a SOU Hradební</b><span class="full">Střední průmyslová škola, Střední odborná škola a Střední odborné učiliště, Hradec Králové</span><span class="kind"><span>SŠ</span><span>Bakaláři</span></span></div></li>
-            <li class="school glass" data-id="kyberna"><span class="logo dark"><img src="logos/kyberna.svg" alt="Logo: SŠ a VOŠ aplikované kybernetiky" loading="lazy" decoding="async" /></span><div><b>SŠ a VOŠ aplikované kybernetiky</b><span class="full">Střední škola a vyšší odborná škola aplikované kybernetiky s.r.o.</span><span class="kind"><span>SŠ a VOŠ</span><span>KybernaIS</span></span></div></li>
-            <li class="school glass" data-id="supshnn"><span class="logo txt" aria-hidden="true">SUPŠ</span><div><b>SUPŠ hudebních nástrojů a nábytku</b><span class="full">Střední uměleckoprůmyslová škola hudebních nástrojů a nábytku, Hradec Králové, 17. listopadu 1202</span><span class="kind"><span>SŠ</span><span>Bakaláři</span></span></div></li>
-            <li class="school glass" data-id="nesl"><span class="logo"><img src="logos/nesl.webp" alt="Logo: VOŠ, SŠ a ZŠ Štefánikova 549" loading="lazy" decoding="async" /></span><div><b>VOŠ, SŠ a ZŠ Štefánikova 549</b><span class="full">Vyšší odborná škola, Střední škola, Základní škola a Mateřská škola, Hradec Králové, Štefánikova 549</span><span class="kind"><span>VOŠ, SŠ a ZŠ</span><span>Bakaláři</span></span></div></li>
+            <li class="school glass" data-id="bisgym"><a href="skola/bisgym/" aria-label="Rozvrh Biskupské gymnázium"><span class="logo"><img src="logos/bisgym.svg" alt="Logo: Biskupské gymnázium" loading="lazy" decoding="async" /></span><div><b>Biskupské gymnázium</b><span class="full">Biskupské gymnázium, církevní základní škola, mateřská škola a základní umělecká škola Hradec Králové</span><span class="kind"><span>SŠ</span><span>Bakaláři</span></span></div></a></li>
+            <li class="school glass" data-id="gbn"><a href="skola/gbn/" aria-label="Rozvrh Gymnázium B. Němcové"><span class="logo"><img src="logos/gbn.webp" alt="Logo: Gymnázium B. Němcové" loading="lazy" decoding="async" /></span><div><b>Gymnázium B. Němcové</b><span class="full">Gymnázium Boženy Němcové, Hradec Králové, Pospíšilova tř. 324</span><span class="kind"><span>SŠ</span><span>Bakaláři</span></span></div></a></li>
+            <li class="school glass" data-id="gjkt"><a href="skola/gjkt/" aria-label="Rozvrh Gymnázium J. K. Tyla"><span class="logo"><img src="logos/gjkt.webp" alt="Logo: Gymnázium J. K. Tyla" loading="lazy" decoding="async" /></span><div><b>Gymnázium J. K. Tyla</b><span class="full">Gymnázium J. K. Tyla, Hradec Králové, Tylovo nábř. 682</span><span class="kind"><span>SŠ</span><span>Bakaláři</span></span></div></a></li>
+            <li class="school glass" data-id="hotelovka"><a href="skola/hotelovka/" aria-label="Rozvrh Hotelová škola"><span class="logo"><img src="logos/hotelovka.webp" alt="Logo: Hotelová škola" loading="lazy" decoding="async" /></span><div><b>Hotelová škola</b><span class="full">Hotelová škola Hradec Králové, s.r.o.</span><span class="kind"><span>SŠ</span><span>Bakaláři</span></span></div></a></li>
+            <li class="school glass" data-id="oahk"><a href="skola/oahk/" aria-label="Rozvrh OA, SOŠ a jazyková škola"><span class="logo"><img src="logos/oahk.webp" alt="Logo: OA, SOŠ a jazyková škola" loading="lazy" decoding="async" /></span><div><b>OA, SOŠ a jazyková škola</b><span class="full">Obchodní akademie, Střední odborná škola a Jazyková škola s právem státní jazykové zkoušky, Hradec Králové</span><span class="kind"><span>SŠ</span><span>Bakaláři</span></span></div></a></li>
+            <li class="school glass" data-id="soavos"><a href="skola/soavos/" aria-label="Rozvrh OA, SPgŠ a VOŠ"><span class="logo"><img src="logos/soavos.webp" alt="Logo: OA, SPgŠ a VOŠ" loading="lazy" decoding="async" /></span><div><b>OA, SPgŠ a VOŠ</b><span class="full">Obchodní akademie, Střední pedagogická škola, Vyšší odborná škola a Jazyková škola s právem státní jazykové zkoušky, s.r.o.</span><span class="kind"><span>SŠ</span><span>Bakaláři</span></span></div></a></li>
+            <li class="school glass" data-id="vocelova"><a href="skola/vocelova/" aria-label="Rozvrh SOŠ a SOU Vocelova"><span class="logo"><img src="logos/vocelova.svg" alt="Logo: SOŠ a SOU Vocelova" loading="lazy" decoding="async" /></span><div><b>SOŠ a SOU Vocelova</b><span class="full">Střední odborná škola a Střední odborné učiliště, Hradec Králové, Vocelova 1338</span><span class="kind"><span>SŠ</span><span>Bakaláři</span></span></div></a></li>
+            <li class="school glass" data-id="sosvet"><a href="skola/sosvet/" aria-label="Rozvrh SOŠ veterinární"><span class="logo"><img src="logos/sosvet.webp" alt="Logo: SOŠ veterinární" loading="lazy" decoding="async" /></span><div><b>SOŠ veterinární</b><span class="full">Střední odborná škola veterinární, Hradec Králové-Kukleny, Pražská 68</span><span class="kind"><span>SŠ</span><span>Bakaláři</span></span></div></a></li>
+            <li class="school glass" data-id="hradebni"><a href="skola/hradebni/" aria-label="Rozvrh SPŠ, SOŠ a SOU Hradební"><span class="logo"><img src="logos/hradebni.webp" alt="Logo: SPŠ, SOŠ a SOU Hradební" loading="lazy" decoding="async" /></span><div><b>SPŠ, SOŠ a SOU Hradební</b><span class="full">Střední průmyslová škola, Střední odborná škola a Střední odborné učiliště, Hradec Králové</span><span class="kind"><span>SŠ</span><span>Bakaláři</span></span></div></a></li>
+            <li class="school glass" data-id="supshnn"><a href="skola/supshnn/" aria-label="Rozvrh SUPŠ hudebních nástrojů a nábytku"><span class="logo txt" aria-hidden="true">SUPŠ</span><div><b>SUPŠ hudebních nástrojů a nábytku</b><span class="full">Střední uměleckoprůmyslová škola hudebních nástrojů a nábytku, Hradec Králové, 17. listopadu 1202</span><span class="kind"><span>SŠ</span><span>Bakaláři</span></span></div></a></li>
+            <li class="school glass" data-id="kyberna"><a href="skola/kyberna/" aria-label="Rozvrh SŠ a VOŠ aplikované kybernetiky"><span class="logo dark"><img src="logos/kyberna.svg" alt="Logo: SŠ a VOŠ aplikované kybernetiky" loading="lazy" decoding="async" /></span><div><b>SŠ a VOŠ aplikované kybernetiky</b><span class="full">Střední škola a vyšší odborná škola aplikované kybernetiky s.r.o.</span><span class="kind"><span>SŠ</span><span>KybernaIS</span></span></div></a></li>
+            <li class="school glass" data-id="nesl"><a href="skola/nesl/" aria-label="Rozvrh VOŠ, SŠ a ZŠ Štefánikova 549"><span class="logo"><img src="logos/nesl.webp" alt="Logo: VOŠ, SŠ a ZŠ Štefánikova 549" loading="lazy" decoding="async" /></span><div><b>VOŠ, SŠ a ZŠ Štefánikova 549</b><span class="full">Vyšší odborná škola, Střední škola, Základní škola a Mateřská škola, Hradec Králové, Štefánikova 549</span><span class="kind"><span>SŠ</span><span>Bakaláři</span></span></div></a></li>
           </ul>
-
           <h3 class="reveal">Základní školy, 2. stupeň (6. až 9. třída)</h3>
           <ul class="school-grid">
-            <li class="school glass" data-id="zs-plotiste"><span class="logo"><img src="logos/zs-plotiste.webp" alt="Logo: Masarykova ZŠ Plotiště" loading="lazy" decoding="async" /></span><div><b>Masarykova ZŠ Plotiště</b><span class="full">Masarykova základní škola a Mateřská škola, Hradec Králové - Plotiště, P. Jilemnického 420</span><span class="kind"><span>ZŠ</span><span>Bakaláři</span></span></div></li>
-            <li class="school glass" data-id="zs-bezrucova"><span class="logo"><img src="logos/zs-bezrucova.webp" alt="Logo: ZŠ Bezručova" loading="lazy" decoding="async" /></span><div><b>ZŠ Bezručova</b><span class="full">Základní škola, Hradec Králové, Bezručova 1468</span><span class="kind"><span>ZŠ</span><span>Bakaláři</span></span></div></li>
-            <li class="school glass" data-id="zs-comenius"><span class="logo"><img src="logos/zs-comenius.webp" alt="Logo: ZŠ Comenius" loading="lazy" decoding="async" /></span><div><b>ZŠ Comenius</b><span class="full">Základní škola Comenius</span><span class="kind"><span>ZŠ</span><span>EduPage</span></span></div></li>
-            <li class="school glass" data-id="zs-habrmanova"><span class="logo"><img src="logos/zs-habrmanova.webp" alt="Logo: ZŠ Habrmanova" loading="lazy" decoding="async" /></span><div><b>ZŠ Habrmanova</b><span class="full">Základní škola, Hradec Králové, Habrmanova 130</span><span class="kind"><span>ZŠ</span><span>Bakaláři</span></span></div></li>
-            <li class="school glass" data-id="zs-jirasek"><span class="logo"><img src="logos/zs-jirasek.svg" alt="Logo: ZŠ Jiráskovo nám." loading="lazy" decoding="async" /></span><div><b>ZŠ Jiráskovo nám.</b><span class="full">Základní škola a Mateřská škola, Hradec Králové, Jiráskovo nám. 1166</span><span class="kind"><span>ZŠ</span><span>Bakaláři</span></span></div></li>
-            <li class="school glass" data-id="zs-gocarova"><span class="logo"><img src="logos/zs-gocarova.webp" alt="Logo: ZŠ Josefa Gočára" loading="lazy" decoding="async" /></span><div><b>ZŠ Josefa Gočára</b><span class="full">Základní škola a Mateřská škola Josefa Gočára, Hradec Králové, Tylovo nábřeží 1140</span><span class="kind"><span>ZŠ</span><span>Bakaláři</span></span></div></li>
-            <li class="school glass" data-id="zs-horakove"><span class="logo"><img src="logos/zs-horakove.webp" alt="Logo: ZŠ Milady Horákové" loading="lazy" decoding="async" /></span><div><b>ZŠ Milady Horákové</b><span class="full">Základní škola, Hradec Králové, M. Horákové 258</span><span class="kind"><span>ZŠ</span><span>Bakaláři</span></span></div></li>
-            <li class="school glass" data-id="zs-novyhk"><span class="logo"><img src="logos/zs-novyhk.webp" alt="Logo: ZŠ Nový Hradec Králové" loading="lazy" decoding="async" /></span><div><b>ZŠ Nový Hradec Králové</b><span class="full">Základní škola a Mateřská škola, Nový Hradec Králové, Pešinova 146</span><span class="kind"><span>ZŠ</span><span>Bakaláři</span></span></div></li>
-            <li class="school glass" data-id="zs-mandysova"><span class="logo"><img src="logos/zs-mandysova.webp" alt="Logo: ZŠ Pohádka (Mandysova)" loading="lazy" decoding="async" /></span><div><b>ZŠ Pohádka (Mandysova)</b><span class="full">Základní škola a Mateřská škola Pohádka, Hradec Králové, Mandysova 1434</span><span class="kind"><span>ZŠ</span><span>Bakaláři</span></span></div></li>
-            <li class="school glass" data-id="zs-pouchov"><span class="logo"><img src="logos/zs-pouchov.webp" alt="Logo: ZŠ Pouchov" loading="lazy" decoding="async" /></span><div><b>ZŠ Pouchov</b><span class="full">Základní škola, Hradec Králové - Pouchov, K Sokolovně 452</span><span class="kind"><span>ZŠ</span><span>Bakaláři</span></span></div></li>
-            <li class="school glass" data-id="zs-snp"><span class="logo"><img src="logos/zs-snp.svg" alt="Logo: ZŠ SNP" loading="lazy" decoding="async" /></span><div><b>ZŠ SNP</b><span class="full">Základní škola, Hradec Králové, tř. SNP 694</span><span class="kind"><span>ZŠ</span><span>Bakaláři</span></span></div></li>
-            <li class="school glass" data-id="zs-sever"><span class="logo"><img src="logos/zs-sever.svg" alt="Logo: ZŠ Sever" loading="lazy" decoding="async" /></span><div><b>ZŠ Sever</b><span class="full">Základní škola SEVER, Hradec Králové, Lužická 1208</span><span class="kind"><span>ZŠ</span><span>Bakaláři</span></span></div></li>
-            <li class="school glass" data-id="zs-stefanikova"><span class="logo"><img src="logos/zs-stefanikova.svg" alt="Logo: ZŠ Štefánikova" loading="lazy" decoding="async" /></span><div><b>ZŠ Štefánikova</b><span class="full">Základní škola, Hradec Králové, Štefánikova 566</span><span class="kind"><span>ZŠ</span><span>Bakaláři</span></span></div></li>
-            <li class="school glass" data-id="zs-uprkova"><span class="logo"><img src="logos/zs-uprkova.webp" alt="Logo: ZŠ Úprkova" loading="lazy" decoding="async" /></span><div><b>ZŠ Úprkova</b><span class="full">Základní škola a Mateřská škola, Hradec Králové, Úprkova 1</span><span class="kind"><span>ZŠ</span><span>Bakaláři</span></span></div></li>
+            <li class="school glass" data-id="zs-plotiste"><a href="skola/zs-plotiste/" aria-label="Rozvrh Masarykova ZŠ Plotiště"><span class="logo"><img src="logos/zs-plotiste.webp" alt="Logo: Masarykova ZŠ Plotiště" loading="lazy" decoding="async" /></span><div><b>Masarykova ZŠ Plotiště</b><span class="full">Masarykova základní škola a Mateřská škola, Hradec Králové - Plotiště, P. Jilemnického 420</span><span class="kind"><span>ZŠ</span><span>Bakaláři</span></span></div></a></li>
+            <li class="school glass" data-id="zs-bezrucova"><a href="skola/zs-bezrucova/" aria-label="Rozvrh ZŠ Bezručova"><span class="logo"><img src="logos/zs-bezrucova.webp" alt="Logo: ZŠ Bezručova" loading="lazy" decoding="async" /></span><div><b>ZŠ Bezručova</b><span class="full">Základní škola, Hradec Králové, Bezručova 1468</span><span class="kind"><span>ZŠ</span><span>Bakaláři</span></span></div></a></li>
+            <li class="school glass" data-id="zs-comenius"><a href="skola/zs-comenius/" aria-label="Rozvrh ZŠ Comenius"><span class="logo"><img src="logos/zs-comenius.webp" alt="Logo: ZŠ Comenius" loading="lazy" decoding="async" /></span><div><b>ZŠ Comenius</b><span class="full">Základní škola Comenius</span><span class="kind"><span>ZŠ</span><span>EduPage</span></span></div></a></li>
+            <li class="school glass" data-id="zs-habrmanova"><a href="skola/zs-habrmanova/" aria-label="Rozvrh ZŠ Habrmanova"><span class="logo"><img src="logos/zs-habrmanova.webp" alt="Logo: ZŠ Habrmanova" loading="lazy" decoding="async" /></span><div><b>ZŠ Habrmanova</b><span class="full">Základní škola, Hradec Králové, Habrmanova 130</span><span class="kind"><span>ZŠ</span><span>Bakaláři</span></span></div></a></li>
+            <li class="school glass" data-id="zs-jirasek"><a href="skola/zs-jirasek/" aria-label="Rozvrh ZŠ Jiráskovo nám."><span class="logo"><img src="logos/zs-jirasek.svg" alt="Logo: ZŠ Jiráskovo nám." loading="lazy" decoding="async" /></span><div><b>ZŠ Jiráskovo nám.</b><span class="full">Základní škola a Mateřská škola, Hradec Králové, Jiráskovo nám. 1166</span><span class="kind"><span>ZŠ</span><span>Bakaláři</span></span></div></a></li>
+            <li class="school glass" data-id="zs-gocarova"><a href="skola/zs-gocarova/" aria-label="Rozvrh ZŠ Josefa Gočára"><span class="logo"><img src="logos/zs-gocarova.webp" alt="Logo: ZŠ Josefa Gočára" loading="lazy" decoding="async" /></span><div><b>ZŠ Josefa Gočára</b><span class="full">Základní škola a Mateřská škola Josefa Gočára, Hradec Králové, Tylovo nábřeží 1140</span><span class="kind"><span>ZŠ</span><span>Bakaláři</span></span></div></a></li>
+            <li class="school glass" data-id="zs-novyhk"><a href="skola/zs-novyhk/" aria-label="Rozvrh ZŠ Nový Hradec Králové"><span class="logo"><img src="logos/zs-novyhk.webp" alt="Logo: ZŠ Nový Hradec Králové" loading="lazy" decoding="async" /></span><div><b>ZŠ Nový Hradec Králové</b><span class="full">Základní škola a Mateřská škola, Nový Hradec Králové, Pešinova 146</span><span class="kind"><span>ZŠ</span><span>Bakaláři</span></span></div></a></li>
+            <li class="school glass" data-id="zs-mandysova"><a href="skola/zs-mandysova/" aria-label="Rozvrh ZŠ Pohádka (Mandysova)"><span class="logo"><img src="logos/zs-mandysova.webp" alt="Logo: ZŠ Pohádka (Mandysova)" loading="lazy" decoding="async" /></span><div><b>ZŠ Pohádka (Mandysova)</b><span class="full">Základní škola a Mateřská škola Pohádka, Hradec Králové, Mandysova 1434</span><span class="kind"><span>ZŠ</span><span>Bakaláři</span></span></div></a></li>
+            <li class="school glass" data-id="zs-pouchov"><a href="skola/zs-pouchov/" aria-label="Rozvrh ZŠ Pouchov"><span class="logo"><img src="logos/zs-pouchov.webp" alt="Logo: ZŠ Pouchov" loading="lazy" decoding="async" /></span><div><b>ZŠ Pouchov</b><span class="full">Základní škola, Hradec Králové - Pouchov, K Sokolovně 452</span><span class="kind"><span>ZŠ</span><span>Bakaláři</span></span></div></a></li>
+            <li class="school glass" data-id="zs-snp"><a href="skola/zs-snp/" aria-label="Rozvrh ZŠ SNP"><span class="logo"><img src="logos/zs-snp.svg" alt="Logo: ZŠ SNP" loading="lazy" decoding="async" /></span><div><b>ZŠ SNP</b><span class="full">Základní škola, Hradec Králové, tř. SNP 694</span><span class="kind"><span>ZŠ</span><span>Bakaláři</span></span></div></a></li>
+            <li class="school glass" data-id="zs-sever"><a href="skola/zs-sever/" aria-label="Rozvrh ZŠ Sever"><span class="logo"><img src="logos/zs-sever.svg" alt="Logo: ZŠ Sever" loading="lazy" decoding="async" /></span><div><b>ZŠ Sever</b><span class="full">Základní škola SEVER, Hradec Králové, Lužická 1208</span><span class="kind"><span>ZŠ</span><span>Bakaláři</span></span></div></a></li>
+            <li class="school glass" data-id="zs-uprkova"><a href="skola/zs-uprkova/" aria-label="Rozvrh ZŠ Úprkova"><span class="logo"><img src="logos/zs-uprkova.webp" alt="Logo: ZŠ Úprkova" loading="lazy" decoding="async" /></span><div><b>ZŠ Úprkova</b><span class="full">Základní škola a Mateřská škola, Hradec Králové, Úprkova 1</span><span class="kind"><span>ZŠ</span><span>Bakaláři</span></span></div></a></li>
+            <li class="school glass" data-id="zs-stefanikova"><a href="skola/zs-stefanikova/" aria-label="Rozvrh ZŠ Štefánikova"><span class="logo"><img src="logos/zs-stefanikova.svg" alt="Logo: ZŠ Štefánikova" loading="lazy" decoding="async" /></span><div><b>ZŠ Štefánikova</b><span class="full">Základní škola, Hradec Králové, Štefánikova 566</span><span class="kind"><span>ZŠ</span><span>Bakaláři</span></span></div></a></li>
           </ul>
-
-          <div class="soon glass reveal">
-            <b>Zatím bez veřejného rozvrhu</b>
-            <p>Tyhle školy rozvrh na webu nemají, nebo jen po přihlášení. OpenŠtudent se do školních systémů nepřihlašuje, takže je zatím neumí. Jakmile škola veřejný rozvrh zapne, objeví se tu. Vysoké školy přibudou později.</p>
-            <ul>
-              <li>1. soukromé jazykové gymnázium</li>
-              <li>Daneta</li>
-              <li>PROINTEPO</li>
-              <li>SPŠ stavební</li>
-              <li>SŠ profesní přípravy</li>
-              <li>SŠ služeb, obchodu a gastronomie</li>
-              <li>SŠ vizuální tvorby</li>
-              <li>ScioŠkola</li>
-              <li>Sion High School</li>
-              <li>Speciální školy HK</li>
-              <li>VOŠ a SŠ zdravotnická</li>
-              <li>ZŠ Erazim</li>
-              <li>ZŠ Krok</li>
-              <li>ZŠ Kukleny</li>
-              <li>ZŠ Malšova Lhota</li>
-              <li>ZŠ Sion</li>
-              <li>ZŠ Svobodné Dvory</li>
-              <li>ZŠ Štefcova</li>
-              <li>ZŠ Talent</li>
-              <li>ZŠ speciální Diakonie</li>
-            </ul>
-          </div>
+          <h3 class="reveal">Zatím bez veřejného rozvrhu</h3>
+          <ul class="school-grid">
+            <li class="school glass" data-id="psjg"><a href="skola/psjg/" aria-label="1. soukromé jazykové gymnázium"><span class="logo"><img src="logos/psjg.webp" alt="Logo: 1. soukromé jazykové gymnázium" loading="lazy" decoding="async" /></span><div><b>1. soukromé jazykové gymnázium</b><span class="full">První soukromé jazykové gymnázium Hradec Králové spol. s r.o.</span><span class="kind"><span>SŠ</span><span>Bakaláři</span><span>rozvrh zatím ne</span></span></div></a></li>
+            <li class="school glass" data-id="daneta"><a href="skola/daneta/" aria-label="Daneta"><span class="logo"><img src="logos/daneta.svg" alt="Logo: Daneta" loading="lazy" decoding="async" /></span><div><b>Daneta</b><span class="full">Mateřská škola, základní škola a střední škola Daneta, s.r.o.</span><span class="kind"><span>SŠ</span><span>rozvrh zatím ne</span></span></div></a></li>
+            <li class="school glass" data-id="prointepo"><a href="skola/prointepo/" aria-label="PROINTEPO"><span class="logo"><img src="logos/prointepo.webp" alt="Logo: PROINTEPO" loading="lazy" decoding="async" /></span><div><b>PROINTEPO</b><span class="full">PROINTEPO - Střední škola, Základní škola a Mateřská škola s.r.o.</span><span class="kind"><span>SŠ</span><span>rozvrh zatím ne</span></span></div></a></li>
+            <li class="school glass" data-id="spsstav"><a href="skola/spsstav/" aria-label="SPŠ stavební"><span class="logo"><img src="logos/spsstav.webp" alt="Logo: SPŠ stavební" loading="lazy" decoding="async" /></span><div><b>SPŠ stavební</b><span class="full">Střední průmyslová škola stavební, Hradec Králové, Pospíšilova tř. 787</span><span class="kind"><span>SŠ</span><span>EduPage</span><span>rozvrh zatím ne</span></span></div></a></li>
+            <li class="school glass" data-id="sionhs"><a href="skola/sionhs/" aria-label="Sion High School"><span class="logo"><img src="logos/sionhs.webp" alt="Logo: Sion High School" loading="lazy" decoding="async" /></span><div><b>Sion High School</b><span class="full">Střední škola Sion High School, Hradec Králové</span><span class="kind"><span>SŠ</span><span>EduPage</span><span>rozvrh zatím ne</span></span></div></a></li>
+            <li class="school glass" data-id="specialni"><a href="skola/specialni/" aria-label="Speciální školy HK"><span class="logo"><img src="logos/specialni.webp" alt="Logo: Speciální školy HK" loading="lazy" decoding="async" /></span><div><b>Speciální školy HK</b><span class="full">Mateřská škola, Speciální základní škola a Praktická škola, Hradec Králové</span><span class="kind"><span>SŠ</span><span>rozvrh zatím ne</span></span></div></a></li>
+            <li class="school glass" data-id="sspp"><a href="skola/sspp/" aria-label="SŠ profesní přípravy"><span class="logo"><img src="logos/sspp.webp" alt="Logo: SŠ profesní přípravy" loading="lazy" decoding="async" /></span><div><b>SŠ profesní přípravy</b><span class="full">Střední škola profesní přípravy, Hradec Králové</span><span class="kind"><span>SŠ</span><span>Bakaláři</span><span>rozvrh zatím ne</span></span></div></a></li>
+            <li class="school glass" data-id="sssog"><a href="skola/sssog/" aria-label="SŠ služeb, obchodu a gastronomie"><span class="logo"><img src="logos/sssog.webp" alt="Logo: SŠ služeb, obchodu a gastronomie" loading="lazy" decoding="async" /></span><div><b>SŠ služeb, obchodu a gastronomie</b><span class="full">Střední škola služeb, obchodu a gastronomie</span><span class="kind"><span>SŠ</span><span>rozvrh zatím ne</span></span></div></a></li>
+            <li class="school glass" data-id="vizual"><a href="skola/vizual/" aria-label="SŠ vizuální tvorby"><span class="logo"><img src="logos/vizual.svg" alt="Logo: SŠ vizuální tvorby" loading="lazy" decoding="async" /></span><div><b>SŠ vizuální tvorby</b><span class="full">Střední škola vizuální tvorby, s.r.o.</span><span class="kind"><span>SŠ</span><span>Bakaláři</span><span>rozvrh zatím ne</span></span></div></a></li>
+            <li class="school glass" data-id="szs"><a href="skola/szs/" aria-label="VOŠ a SŠ zdravotnická"><span class="logo"><img src="logos/szs.svg" alt="Logo: VOŠ a SŠ zdravotnická" loading="lazy" decoding="async" /></span><div><b>VOŠ a SŠ zdravotnická</b><span class="full">Vyšší odborná škola zdravotnická a Střední zdravotnická škola, Hradec Králové, Komenského 234</span><span class="kind"><span>SŠ</span><span>Bakaláři</span><span>rozvrh zatím ne</span></span></div></a></li>
+            <li class="school glass" data-id="zs-scio"><a href="skola/zs-scio/" aria-label="ScioŠkola"><span class="logo"><img src="logos/zs-scio.svg" alt="Logo: ScioŠkola" loading="lazy" decoding="async" /></span><div><b>ScioŠkola</b><span class="full">ScioŠkola Hradec Králové - základní škola, s.r.o.</span><span class="kind"><span>ZŠ</span><span>rozvrh zatím ne</span></span></div></a></li>
+            <li class="school glass" data-id="zs-erazim"><a href="skola/zs-erazim/" aria-label="ZŠ Erazim"><span class="logo"><img src="logos/zs-erazim.webp" alt="Logo: ZŠ Erazim" loading="lazy" decoding="async" /></span><div><b>ZŠ Erazim</b><span class="full">Základní škola Erazim 6, školská právnická osoba</span><span class="kind"><span>ZŠ</span><span>rozvrh zatím ne</span></span></div></a></li>
+            <li class="school glass" data-id="zs-krok"><a href="skola/zs-krok/" aria-label="ZŠ Krok"><span class="logo"><img src="logos/zs-krok.webp" alt="Logo: ZŠ Krok" loading="lazy" decoding="async" /></span><div><b>ZŠ Krok</b><span class="full">Základní škola Krok, z. ú.</span><span class="kind"><span>ZŠ</span><span>rozvrh zatím ne</span></span></div></a></li>
+            <li class="school glass" data-id="zs-kukleny"><a href="skola/zs-kukleny/" aria-label="ZŠ Kukleny"><span class="logo"><img src="logos/zs-kukleny.svg" alt="Logo: ZŠ Kukleny" loading="lazy" decoding="async" /></span><div><b>ZŠ Kukleny</b><span class="full">Základní škola a Mateřská škola, Hradec Králové - Kukleny, Pražská 198</span><span class="kind"><span>ZŠ</span><span>Bakaláři</span><span>rozvrh zatím ne</span></span></div></a></li>
+            <li class="school glass" data-id="zs-malsovalhota"><a href="skola/zs-malsovalhota/" aria-label="ZŠ Malšova Lhota"><span class="logo"><img src="logos/zs-malsovalhota.webp" alt="Logo: ZŠ Malšova Lhota" loading="lazy" decoding="async" /></span><div><b>ZŠ Malšova Lhota</b><span class="full">Základní škola a Mateřská škola, Hradec Králové - Malšova Lhota, Lhotecká 39</span><span class="kind"><span>ZŠ</span><span>rozvrh zatím ne</span></span></div></a></li>
+            <li class="school glass" data-id="zs-horakove"><a href="skola/zs-horakove/" aria-label="ZŠ Milady Horákové"><span class="logo"><img src="logos/zs-horakove.webp" alt="Logo: ZŠ Milady Horákové" loading="lazy" decoding="async" /></span><div><b>ZŠ Milady Horákové</b><span class="full">Základní škola, Hradec Králové, M. Horákové 258</span><span class="kind"><span>ZŠ</span><span>Bakaláři</span><span>rozvrh zatím ne</span></span></div></a></li>
+            <li class="school glass" data-id="zs-sion"><a href="skola/zs-sion/" aria-label="ZŠ Sion"><span class="logo"><img src="logos/zs-sion.webp" alt="Logo: ZŠ Sion" loading="lazy" decoding="async" /></span><div><b>ZŠ Sion</b><span class="full">Základní škola Sion J. A. Komenského, Hradec Králové</span><span class="kind"><span>ZŠ</span><span>EduPage</span><span>rozvrh zatím ne</span></span></div></a></li>
+            <li class="school glass" data-id="zs-svobodnedvory"><a href="skola/zs-svobodnedvory/" aria-label="ZŠ Svobodné Dvory"><span class="logo txt" aria-hidden="true">ZŠSD</span><div><b>ZŠ Svobodné Dvory</b><span class="full">Základní škola a Mateřská škola, Hradec Králové - Svobodné Dvory, Spojovací 66</span><span class="kind"><span>ZŠ</span><span>EduPage</span><span>rozvrh zatím ne</span></span></div></a></li>
+            <li class="school glass" data-id="zs-talent"><a href="skola/zs-talent/" aria-label="ZŠ Talent"><span class="logo"><img src="logos/zs-talent.webp" alt="Logo: ZŠ Talent" loading="lazy" decoding="async" /></span><div><b>ZŠ Talent</b><span class="full">Základní škola TALENT Hradec Králové s.r.o.</span><span class="kind"><span>ZŠ</span><span>rozvrh zatím ne</span></span></div></a></li>
+            <li class="school glass" data-id="zs-diakonie"><a href="skola/zs-diakonie/" aria-label="ZŠ speciální Diakonie"><span class="logo txt" aria-hidden="true">ZŠD</span><div><b>ZŠ speciální Diakonie</b><span class="full">Základní škola speciální a praktická škola Diakonie ČCE Vrchlabí</span><span class="kind"><span>ZŠ</span><span>rozvrh zatím ne</span></span></div></a></li>
+            <li class="school glass" data-id="zs-stefcova"><a href="skola/zs-stefcova/" aria-label="ZŠ Štefcova"><span class="logo"><img src="logos/zs-stefcova.webp" alt="Logo: ZŠ Štefcova" loading="lazy" decoding="async" /></span><div><b>ZŠ Štefcova</b><span class="full">Základní škola a Mateřská škola, Hradec Králové, Štefcova 1092</span><span class="kind"><span>ZŠ</span><span>EduPage</span><span>rozvrh zatím ne</span></span></div></a></li>
+          </ul>
+          <!-- SCHOOLS:END -->
         </div>
       </section>
 
@@ -784,19 +765,19 @@
 
           <div class="install" data-os="ios">
             <ol class="install-steps" data-for="ios">
-              <li><span class="n">1</span><div><b>Otevři appku v Safari</b><p>Na iPhonu to musí být Safari. Klepni na <a class="app-link" href="https://github.com/oondraa/OpenStudent#readme">Otevřít aplikaci</a>.</p></div></li>
+              <li><span class="n">1</span><div><b>Otevři appku v Safari</b><p>Na iPhonu to musí být Safari. Klepni na <a class="app-link" href="https://openstudent.opensisakhk.workers.dev/">Otevřít aplikaci</a>.</p></div></li>
               <li><span class="n">2</span><div><b>Klepni na Sdílet</b><p>Čtvereček se šipkou nahoru, dole na liště (na iPadu nahoře).</p></div></li>
               <li><span class="n">3</span><div><b>Přidat na plochu</b><p>Sjeď v nabídce níž, vyber „Přidat na plochu“ a potvrď „Přidat“.</p></div></li>
               <li><span class="n">4</span><div><b>Spouštěj z ikony</b><p>Notifikace na iPhonu fungují jen takhle z plochy, od iOS 16.4. Zapneš je v appce.</p></div></li>
             </ol>
             <ol class="install-steps" data-for="android">
-              <li><span class="n">1</span><div><b>Otevři appku v Chromu</b><p>Klepni na <a class="app-link" href="https://github.com/oondraa/OpenStudent#readme">Otevřít aplikaci</a>.</p></div></li>
+              <li><span class="n">1</span><div><b>Otevři appku v Chromu</b><p>Klepni na <a class="app-link" href="https://openstudent.opensisakhk.workers.dev/">Otevřít aplikaci</a>.</p></div></li>
               <li><span class="n">2</span><div><b>Otevři menu</b><p>Tři tečky vpravo nahoře.</p></div></li>
               <li><span class="n">3</span><div><b>Přidat na plochu</b><p>Vyber „Nainstalovat aplikaci“ nebo „Přidat na plochu“ a potvrď.</p></div></li>
               <li><span class="n">4</span><div><b>Zapni notifikace</b><p>Appka se zeptá sama. Povol je a o suplování se dozvíš hned.</p></div></li>
             </ol>
             <ol class="install-steps" data-for="desktop">
-              <li><span class="n">1</span><div><b>Otevři appku</b><p>V Chromu, Edgi nebo Safari. Klepni na <a class="app-link" href="https://github.com/oondraa/OpenStudent#readme">Otevřít aplikaci</a>.</p></div></li>
+              <li><span class="n">1</span><div><b>Otevři appku</b><p>V Chromu, Edgi nebo Safari. Klepni na <a class="app-link" href="https://openstudent.opensisakhk.workers.dev/">Otevřít aplikaci</a>.</p></div></li>
               <li><span class="n">2</span><div><b>Nainstaluj ji</b><p>V Chromu a Edgi ikona instalace vpravo v adresním řádku. Funguje i jako obyčejný panel.</p></div></li>
               <li><span class="n">3</span><div><b>Celý týden najednou</b><p>Na velké obrazovce vidíš rozvrh na pět dní vedle sebe.</p></div></li>
             </ol>
@@ -831,6 +812,14 @@
           <p class="label reveal">Časté otázky</p>
           <h2 class="reveal" style="--d: 80ms">Na co se lidi ptají.</h2>
           <div class="faq glass reveal" style="--d: 160ms">
+            <details>
+              <summary><h3>Kde najdu rozvrh hodin školy v Hradci Králové?</h3></summary>
+              <p>Na stránce každé školy v seznamu <a href="#skoly">Školy</a>: vybereš třídu a uvidíš aktuální rozvrh se suplováním. V appce OpenŠtudent ho máš v telefonu i s notifikacemi o změnách.</p>
+            </details>
+            <details>
+              <summary><h3>Je OpenŠtudent oficiální školní systém?</h3></summary>
+              <p>Ne. Je to neoficiální studentský projekt pro všechny školy v Hradci Králové, zdarma a bez reklam. Nenahrazuje školní systém (Bakaláři, EduPage), jen ukazuje to, co školy samy zveřejňují.</p>
+            </details>
             <details>
               <summary><h3>Co je OpenŠtudent?</h3></summary>
               <p>Školní appka pro celý Hradec Králové. Ukáže rozvrh tvojí třídy se suplováním a odpadlými hodinami, pošle notifikaci, když škola rozvrh změní, a řekne, co je k obědu a kdy bude v jídelně nejmíň lidí. Umí i volné učebny, kdo kde učí, kdo kdy končí, testy sdílené se třídou a SideQuesty po Hradci. Pro 2. stupeň ZŠ, střední školy a VOŠ.</p>
@@ -893,7 +882,7 @@
             <img class="mark" src="favicon.svg" alt="" width="88" height="88" />
             <h2>Zítra ráno už víš,<br />co odpadá.</h2>
             <p class="sub">Stačí minuta času. Na telefonu si ji pak přidáš na plochu jako appku.</p>
-            <a class="cta app-link" href="https://github.com/oondraa/OpenStudent#readme">
+            <a class="cta app-link" href="https://openstudent.opensisakhk.workers.dev/">
               Otevřít aplikaci
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
             </a>
@@ -910,10 +899,10 @@
     </footer>
 
     <script>
-      // The Pages build replaces %API_URL% with the Worker origin (GitHub secret API_URL). Without it the links keep
+      // The Pages build may replace %API_URL% with the Worker origin (GitHub secret API_URL). Without it: production. Links keep
       // pointing to the repo's README and the live numbers stay hidden.
       var API = "%API_URL%";
-      if (!API || API.indexOf("%") !== -1 || !/^https?:\/\//.test(API)) API = "";
+      if (!API || API.indexOf("%") !== -1 || !/^https?:\/\//.test(API)) API = "https://openstudent.opensisakhk.workers.dev";
       API = API.replace(/\/$/, "");
       if (API) document.querySelectorAll(".app-link").forEach(function (a) { a.href = API + "/"; });
       var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;

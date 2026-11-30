@@ -117,7 +117,7 @@ function MiniMap({ places }: { places: Place[] }) {
     const g = pins.current;
     if (!m || !g) return;
     g.clearLayers();
-    L.circleMarker([SCHOOL.lat, SCHOOL.lon], { radius: 6, weight: 2, color: "#fff", fillColor: "#ff5a1f", fillOpacity: 1 }).bindTooltip("Škola").addTo(g);
+    L.circleMarker([SCHOOL.lat, SCHOOL.lon], { radius: 6, weight: 2, color: "#fff", fillColor: "#00a36c", fillOpacity: 1 }).bindTooltip("Škola").addTo(g);
     places.forEach((p, i) =>
       L.marker([p[2], p[3]], { icon: L.divIcon({ className: "sq-pin", html: `<span>${i + 1}</span>`, iconSize: [22, 22], iconAnchor: [11, 11] }) }).addTo(g),
     );

@@ -1,15 +1,11 @@
-import logo from "../../public/icon.svg?raw";
 import { cache } from "./api";
 import { isDark, savedUi } from "./theme";
 
 /**
- * The app icon in every look from the design: the original ink/paper pair and Liquid Glass in orange or blue, each
- * light, dark, tinted and clear. Built from the letter paths of public/icon.svg, so "Open SIS" is drawn the same.
+ * The app icon, concept K1 from the design: "Open" over "Študent" in the green accent (scripts/icons.py draws the same
+ * for public/ and the site). Looks: the original ink and paper, and Liquid Glass light, dark, tinted and clear.
  */
-export type IconId =
-  | "og-dark" | "og-light"
-  | "orange-light" | "orange-dark" | "orange-tinted" | "orange-clear"
-  | "blue-light" | "blue-dark" | "blue-tinted" | "blue-clear";
+export type IconId = "ink" | "paper" | "glass-light" | "glass-dark" | "glass-tinted" | "glass-clear";
 export type IconChoice = IconId | "auto";
 
 interface Look {
@@ -17,52 +13,49 @@ interface Look {
   /** background: one colour, or a top-left → bottom-right gradient */
   bg: string | [string, string];
   open: string;
-  sis: string;
+  student: string;
   /** hairline round the edge, so a light icon doesn't melt into a light page */
   ring?: string;
 }
 
-const OR = "#FF5C1A";
-const BL = "#0088FF";
-const glass = (sis: string): Record<"light" | "dark" | "tinted" | "clear", Look> => ({
-  light: { label: "Světlá", bg: ["#FFFFFF", "#ECECF0"], open: "#000000", sis, ring: "#DBDBDB" },
-  dark: { label: "Tmavá", bg: ["#2C2C30", "#121214"], open: "#F5F5F5", sis },
-  tinted: { label: "Tónovaná", bg: ["#28282A", "#101012"], open: "rgba(255,255,255,0.55)", sis: "#EBEBEB" },
-  clear: { label: "Průhledná", bg: "rgba(255,255,255,0.28)", open: "rgba(255,255,255,0.75)", sis: "#FFFFFF", ring: "rgba(255,255,255,0.6)" },
-});
-const o = glass(OR);
-const b = glass(BL);
+const GREEN = "#00A36C";
 
 export const ICONS: Record<IconId, Look> = {
-  "og-dark": { label: "Výchozí", bg: "#101012", open: "#F5F5F5", sis: OR },
-  "og-light": { label: "Světlá", bg: "#FFFFFF", open: "#101012", sis: OR, ring: "#DBDBDB" },
-  "orange-light": o.light, "orange-dark": o.dark, "orange-tinted": o.tinted, "orange-clear": o.clear,
-  "blue-light": b.light, "blue-dark": b.dark, "blue-tinted": b.tinted, "blue-clear": b.clear,
+  ink: { label: "Výchozí", bg: "#101012", open: "#F5F5F5", student: GREEN },
+  paper: { label: "Světlá", bg: "#FFFFFF", open: "#101012", student: GREEN, ring: "#DBDBDB" },
+  "glass-light": { label: "Světlá", bg: ["#FFFFFF", "#ECECF0"], open: "#000000", student: GREEN, ring: "#DBDBDB" },
+  "glass-dark": { label: "Tmavá", bg: ["#2C2C30", "#121214"], open: "#F5F5F5", student: GREEN },
+  "glass-tinted": { label: "Tónovaná", bg: ["#28282A", "#101012"], open: "rgba(255,255,255,0.55)", student: "#EBEBEB" },
+  "glass-clear": { label: "Průhledná", bg: "rgba(255,255,255,0.28)", open: "rgba(255,255,255,0.75)", student: "#FFFFFF", ring: "rgba(255,255,255,0.6)" },
 };
 
 export const ICON_GROUPS: { title: string; ids: IconId[] }[] = [
-  { title: "Původní", ids: ["og-dark", "og-light"] },
-  { title: "Liquid Glass · oranžová", ids: ["orange-light", "orange-dark", "orange-tinted", "orange-clear"] },
-  { title: "Liquid Glass · modrá", ids: ["blue-light", "blue-dark", "blue-tinted", "blue-clear"] },
+  { title: "Původní", ids: ["ink", "paper"] },
+  { title: "Liquid Glass", ids: ["glass-light", "glass-dark", "glass-tinted", "glass-clear"] },
 ];
 
-const [OPEN_PATH, SIS_PATH] = [...logo.matchAll(/<path fill="[^"]+" d="([^"]+)"/g)].map((m) => m[1]);
+const FONT = "-apple-system, 'SF Pro Display', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
 
-export const savedIcon = (): IconChoice => cache.get<IconChoice>("icon") ?? "auto";
+/** Saved choices from before the green icon (the old "Open SIS" looks) fall back to automatic. */
+export const savedIcon = (): IconChoice => {
+  const c = cache.get<string>("icon");
+  return c && (c === "auto" || c in ICONS) ? (c as IconChoice) : "auto";
+};
 
-/** "Automaticky": the original icon with the original look; with the new one, light or dark glass by the theme. */
+/** "Automaticky": the brand green with the original look; with the new one, light or dark glass by the theme. */
 export function resolveIcon(choice: IconChoice = savedIcon()): IconId {
   if (choice !== "auto") return choice;
-  if (savedUi() === "og") return "og-dark";
-  return isDark() ? "orange-dark" : "orange-light";
+  if (savedUi() === "og") return "ink";
+  return isDark() ? "glass-dark" : "glass-light";
 }
 
 export function iconSvg(id: IconId) {
   const l = ICONS[id];
   const fill = typeof l.bg === "string" ? l.bg : "url(#bg)";
   const grad = typeof l.bg === "string" ? "" : `<defs><linearGradient id="bg" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="${l.bg[0]}"/><stop offset="1" stop-color="${l.bg[1]}"/></linearGradient></defs>`;
-  const ring = l.ring ? `<rect x="2" y="2" width="508" height="508" rx="118" fill="none" stroke="${l.ring}" stroke-width="4"/>` : "";
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">${grad}<rect width="512" height="512" rx="120" fill="${fill}"/>${ring}<path fill="${l.open}" d="${OPEN_PATH}"/><path fill="${l.sis}" d="${SIS_PATH}"/></svg>`;
+  const ring = l.ring ? `<rect x="0.75" y="0.75" width="178.5" height="178.5" rx="39.3" fill="none" stroke="${l.ring}" stroke-width="1.5"/>` : "";
+  // The design's 180 px tile: "Open" 42 px regular over "Študent" 32 px extra bold, bottom left.
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 180 180">${grad}<rect width="180" height="180" rx="40" fill="${fill}"/>${ring}<g font-family="${FONT}"><text x="26" y="106.6" font-size="42" font-weight="400" letter-spacing="-1" fill="${l.open}">Open</text><text x="26" y="143.1" font-size="32" font-weight="800" letter-spacing="-0.8" fill="${l.student}">Študent</text></g></svg>`;
 }
 
 export const iconUrl = (id: IconId) => `data:image/svg+xml;charset=utf-8,${encodeURIComponent(iconSvg(id))}`;

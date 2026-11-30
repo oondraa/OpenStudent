@@ -13,8 +13,8 @@
     {
       "binding": "DB",
       "database_name": "openstudent",
-      // Placeholder for local development; `npx wrangler d1 create openstudent` gives the real id before deploying.
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      // Production database (account 43b06700…, same as OpenSISAKHK). Local dev uses its own copy under .wrangler/.
+      "database_id": "594563a9-ce14-4281-85b5-fef998dfe192",
       "migrations_dir": "migrations"
     }
   ],

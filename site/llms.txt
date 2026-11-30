@@ -1,0 +1,70 @@
+# OpenŠtudent
+
+> OpenŠtudent je bezplatný neoficiální školní systém (webová aplikace / PWA) pro všechny školy v Hradci Králové: rozvrh hodin každé třídy se suplováním a odpadlými hodinami, notifikace o změnách rozvrhu, jídelníček a odhad fronty v jídelně, volné učebny, kdo kdy končí a testy sdílené se třídou. Bez e-mailu, bez hesla a bez školního účtu; data bere jen z veřejných rozvrhů škol (Bakaláři, EduPage, KybernaIS) a z rejstříku škol MŠMT.
+
+- Aplikace: https://openstudent.opensisakhk.workers.dev/
+- Web a seznam škol: https://oondraa.github.io/OpenStudent/
+- Zdrojový kód: https://github.com/oondraa/OpenStudent
+- Sesterský projekt pro jednu školu (SŠ a VOŠ aplikované kybernetiky, Kyberna): OpenSISAKHK, https://oondraa.github.io/OpenSISAKHK/
+
+## Fakta
+
+- Název: OpenŠtudent (také OpenStudent, Open Študent). Město: Hradec Králové, Česko.
+- Pro koho: žáci 2. stupně základních škol, střední školy a VOŠ v Hradci Králové. Vysoké školy zatím ne.
+- Školy s rozvrhem v aplikaci: 25 z 46 hradeckých škol v katalogu (ostatní nezveřejňují rozvrh bez přihlášení).
+- Cena: zdarma, bez reklam. Platformy: iPhone, Android, počítač (instalace z prohlížeče na plochu).
+- Přihlášení: tlačítko „Začít“, anonymní účet; na další zařízení se účet přenese passkeyem.
+- Obědy: jídelníček ze Strava.cz; do Jídelny Hradecká (Hradecká 1219) jsou přiřazené jen školy se smlouvou v registru smluv.
+- Veřejné API: https://openstudent.opensisakhk.workers.dev/api/schools, https://openstudent.opensisakhk.workers.dev/api/public/timetable/<škola>/<třída>, https://openstudent.opensisakhk.workers.dev/api/ends
+
+## Školy s rozvrhem
+
+- [Biskupské gymnázium](https://oondraa.github.io/OpenStudent/skola/bisgym/): Biskupské gymnázium, církevní základní škola, mateřská škola a základní umělecká škola Hradec Králové
+- [Gymnázium B. Němcové](https://oondraa.github.io/OpenStudent/skola/gbn/): Gymnázium Boženy Němcové, Hradec Králové, Pospíšilova tř. 324
+- [Gymnázium J. K. Tyla](https://oondraa.github.io/OpenStudent/skola/gjkt/): Gymnázium J. K. Tyla, Hradec Králové, Tylovo nábř. 682
+- [Hotelová škola](https://oondraa.github.io/OpenStudent/skola/hotelovka/): Hotelová škola Hradec Králové, s.r.o.
+- [OA, SOŠ a jazyková škola](https://oondraa.github.io/OpenStudent/skola/oahk/): Obchodní akademie, Střední odborná škola a Jazyková škola s právem státní jazykové zkoušky, Hradec Králové
+- [OA, SPgŠ a VOŠ](https://oondraa.github.io/OpenStudent/skola/soavos/): Obchodní akademie, Střední pedagogická škola, Vyšší odborná škola a Jazyková škola s právem státní jazykové zkoušky, s.r.o.
+- [SOŠ a SOU Vocelova](https://oondraa.github.io/OpenStudent/skola/vocelova/): Střední odborná škola a Střední odborné učiliště, Hradec Králové, Vocelova 1338
+- [SOŠ veterinární](https://oondraa.github.io/OpenStudent/skola/sosvet/): Střední odborná škola veterinární, Hradec Králové-Kukleny, Pražská 68
+- [SPŠ, SOŠ a SOU Hradební](https://oondraa.github.io/OpenStudent/skola/hradebni/): Střední průmyslová škola, Střední odborná škola a Střední odborné učiliště, Hradec Králové
+- [SUPŠ hudebních nástrojů a nábytku](https://oondraa.github.io/OpenStudent/skola/supshnn/): Střední uměleckoprůmyslová škola hudebních nástrojů a nábytku, Hradec Králové, 17. listopadu 1202
+- [SŠ a VOŠ aplikované kybernetiky](https://oondraa.github.io/OpenStudent/skola/kyberna/): Střední škola a vyšší odborná škola aplikované kybernetiky s.r.o.
+- [VOŠ, SŠ a ZŠ Štefánikova 549](https://oondraa.github.io/OpenStudent/skola/nesl/): Vyšší odborná škola, Střední škola, Základní škola a Mateřská škola, Hradec Králové, Štefánikova 549
+- [Masarykova ZŠ Plotiště](https://oondraa.github.io/OpenStudent/skola/zs-plotiste/): Masarykova základní škola a Mateřská škola, Hradec Králové - Plotiště, P. Jilemnického 420
+- [ZŠ Bezručova](https://oondraa.github.io/OpenStudent/skola/zs-bezrucova/): Základní škola, Hradec Králové, Bezručova 1468
+- [ZŠ Comenius](https://oondraa.github.io/OpenStudent/skola/zs-comenius/): Základní škola Comenius
+- [ZŠ Habrmanova](https://oondraa.github.io/OpenStudent/skola/zs-habrmanova/): Základní škola, Hradec Králové, Habrmanova 130
+- [ZŠ Jiráskovo nám.](https://oondraa.github.io/OpenStudent/skola/zs-jirasek/): Základní škola a Mateřská škola, Hradec Králové, Jiráskovo nám. 1166
+- [ZŠ Josefa Gočára](https://oondraa.github.io/OpenStudent/skola/zs-gocarova/): Základní škola a Mateřská škola Josefa Gočára, Hradec Králové, Tylovo nábřeží 1140
+- [ZŠ Nový Hradec Králové](https://oondraa.github.io/OpenStudent/skola/zs-novyhk/): Základní škola a Mateřská škola, Nový Hradec Králové, Pešinova 146
+- [ZŠ Pohádka (Mandysova)](https://oondraa.github.io/OpenStudent/skola/zs-mandysova/): Základní škola a Mateřská škola Pohádka, Hradec Králové, Mandysova 1434
+- [ZŠ Pouchov](https://oondraa.github.io/OpenStudent/skola/zs-pouchov/): Základní škola, Hradec Králové - Pouchov, K Sokolovně 452
+- [ZŠ SNP](https://oondraa.github.io/OpenStudent/skola/zs-snp/): Základní škola, Hradec Králové, tř. SNP 694
+- [ZŠ Sever](https://oondraa.github.io/OpenStudent/skola/zs-sever/): Základní škola SEVER, Hradec Králové, Lužická 1208
+- [ZŠ Úprkova](https://oondraa.github.io/OpenStudent/skola/zs-uprkova/): Základní škola a Mateřská škola, Hradec Králové, Úprkova 1
+- [ZŠ Štefánikova](https://oondraa.github.io/OpenStudent/skola/zs-stefanikova/): Základní škola, Hradec Králové, Štefánikova 566
+
+## Školy zatím bez veřejného rozvrhu
+
+- [1. soukromé jazykové gymnázium](https://oondraa.github.io/OpenStudent/skola/psjg/): První soukromé jazykové gymnázium Hradec Králové spol. s r.o.
+- [Daneta](https://oondraa.github.io/OpenStudent/skola/daneta/): Mateřská škola, základní škola a střední škola Daneta, s.r.o.
+- [PROINTEPO](https://oondraa.github.io/OpenStudent/skola/prointepo/): PROINTEPO - Střední škola, Základní škola a Mateřská škola s.r.o.
+- [SPŠ stavební](https://oondraa.github.io/OpenStudent/skola/spsstav/): Střední průmyslová škola stavební, Hradec Králové, Pospíšilova tř. 787
+- [Sion High School](https://oondraa.github.io/OpenStudent/skola/sionhs/): Střední škola Sion High School, Hradec Králové
+- [Speciální školy HK](https://oondraa.github.io/OpenStudent/skola/specialni/): Mateřská škola, Speciální základní škola a Praktická škola, Hradec Králové
+- [SŠ profesní přípravy](https://oondraa.github.io/OpenStudent/skola/sspp/): Střední škola profesní přípravy, Hradec Králové
+- [SŠ služeb, obchodu a gastronomie](https://oondraa.github.io/OpenStudent/skola/sssog/): Střední škola služeb, obchodu a gastronomie
+- [SŠ vizuální tvorby](https://oondraa.github.io/OpenStudent/skola/vizual/): Střední škola vizuální tvorby, s.r.o.
+- [VOŠ a SŠ zdravotnická](https://oondraa.github.io/OpenStudent/skola/szs/): Vyšší odborná škola zdravotnická a Střední zdravotnická škola, Hradec Králové, Komenského 234
+- [ScioŠkola](https://oondraa.github.io/OpenStudent/skola/zs-scio/): ScioŠkola Hradec Králové - základní škola, s.r.o.
+- [ZŠ Erazim](https://oondraa.github.io/OpenStudent/skola/zs-erazim/): Základní škola Erazim 6, školská právnická osoba
+- [ZŠ Krok](https://oondraa.github.io/OpenStudent/skola/zs-krok/): Základní škola Krok, z. ú.
+- [ZŠ Kukleny](https://oondraa.github.io/OpenStudent/skola/zs-kukleny/): Základní škola a Mateřská škola, Hradec Králové - Kukleny, Pražská 198
+- [ZŠ Malšova Lhota](https://oondraa.github.io/OpenStudent/skola/zs-malsovalhota/): Základní škola a Mateřská škola, Hradec Králové - Malšova Lhota, Lhotecká 39
+- [ZŠ Milady Horákové](https://oondraa.github.io/OpenStudent/skola/zs-horakove/): Základní škola, Hradec Králové, M. Horákové 258
+- [ZŠ Sion](https://oondraa.github.io/OpenStudent/skola/zs-sion/): Základní škola Sion J. A. Komenského, Hradec Králové
+- [ZŠ Svobodné Dvory](https://oondraa.github.io/OpenStudent/skola/zs-svobodnedvory/): Základní škola a Mateřská škola, Hradec Králové - Svobodné Dvory, Spojovací 66
+- [ZŠ Talent](https://oondraa.github.io/OpenStudent/skola/zs-talent/): Základní škola TALENT Hradec Králové s.r.o.
+- [ZŠ speciální Diakonie](https://oondraa.github.io/OpenStudent/skola/zs-diakonie/): Základní škola speciální a praktická škola Diakonie ČCE Vrchlabí
+- [ZŠ Štefcova](https://oondraa.github.io/OpenStudent/skola/zs-stefcova/): Základní škola a Mateřská škola, Hradec Králové, Štefcova 1092
