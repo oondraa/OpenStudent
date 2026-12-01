@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">OpenŠtudent</string>
-    <string name="asset_statements" translatable="false">[{\"relation\": [\"delegate_permission/common.handle_all_urls\"], \"target\": {\"namespace\": \"web\", \"site\": \"https://openstudent.opensisakhk.workers.dev\"}}]</string>
+    <string name="widget_now_label">Teď a další</string>
+    <string name="widget_now_description">Hodina, která právě běží nebo je další, s učebnou</string>
+    <string name="widget_day_label">Rozvrh dne</string>
+    <string name="widget_day_description">Všechny dnešní hodiny, ta probíhající zvýrazněná</string>
+    <string name="asset_statements" translatable="false">[{\"include\": \"https://openstudent.opensisakhk.workers.dev/.well-known/assetlinks.json\"}]</string>
 </resources>

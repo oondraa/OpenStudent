@@ -30,10 +30,16 @@ interface PasskeyRow {
   transports: string;
 }
 
+/**
+ * The Android app (android/, signed with the key in public/.well-known/assetlinks.json): Credential Manager signs
+ * with this origin instead of the site's. Same rpID, same passkeys.
+ */
+export const ANDROID_ORIGIN = "android:apk-key-hash:NctW8TGgdah764hq_4XnqEKgX8r5q6pbURGpdPmel2I";
+
 /** rpID and origin come from the request: the same code works on localhost and on the Worker's domain. */
 export function relyingParty(url: string) {
   const u = new URL(url);
-  return { rpID: u.hostname, origin: u.origin };
+  return { rpID: u.hostname, origin: [u.origin, ANDROID_ORIGIN] };
 }
 
 /** A short name of the device from its user agent, for the list in Settings. */
